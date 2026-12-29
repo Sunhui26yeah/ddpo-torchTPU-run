@@ -1,0 +1,134 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798519084.734464    2313 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/ddpo/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798519088.300586    2313 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798519088.302733    2313 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `0`
+	`--num_machines` was set to a value of `1`
+	`--mixed_precision` was set to a value of `'no'`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798519093.141983    2685 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/ddpo/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798519094.522403    2685 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798519094.523903    2685 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+wandb: WARNING The anonymous setting has no effect and will be removed in a future version.
+wandb: Tracking run with wandb version 0.26.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/huisun/ddpo/runs/attempt-0/wandb/offline-run-20261229_043816-q3kkidep
+wandb: Detected [huggingface_hub.inference] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai
+I1229 04:38:19.653765 136901629589504 logging.py:47] 
+allow_tf32: true
+logdir: /home/huisun/ddpo/runs/attempt-0/logs
+mixed_precision: fp16
+num_checkpoint_limit: 5
+num_epochs: 26
+per_prompt_stat_tracking:
+  buffer_size: 16
+  min_count: 16
+pretrained:
+  model: runwayml/stable-diffusion-v1-5
+  revision: main
+prompt_fn: imagenet_animals
+prompt_fn_kwargs: {}
+resume_from: ''
+reward_fn: jpeg_compressibility
+run_name: 2026.12.29_04.38.16
+sample:
+  batch_size: 1
+  eta: 1.0
+  guidance_scale: 5.0
+  num_batches_per_epoch: 2
+  num_steps: 50
+save_freq: 20
+seed: 42
+train:
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-08
+  adam_weight_decay: 0.0001
+  adv_clip_max: 5
+  batch_size: 1
+  cfg: true
+  clip_range: 0.0001
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0003
+  max_grad_norm: 1.0
+  num_inner_epochs: 1
+  timestep_fraction: 1.0
+  use_8bit_adam: false
+use_lora: true
+
+I0000 00:00:1798519099.732158    2685 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798519100.775252    2685 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1142: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/huisun/ddpo/repo/scripts/train.py", line 600, in <module>
+    app.run(main)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/absl/app.py", line 410, in run
+    _run_main(main, args)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/absl/app.py", line 355, in _run_main
+    sys.exit(main(argv))
+             ^^^^^^^^^^
+  File "/home/huisun/ddpo/repo/scripts/train.py", line 92, in main
+    pipeline = StableDiffusionPipeline.from_pretrained(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/pipeline_utils.py", line 1063, in from_pretrained
+    loaded_sub_model = load_sub_model(
+                       ^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/pipeline_utils.py", line 451, in load_sub_model
+    loaded_sub_model = load_method(os.path.join(cached_folder, name), **loading_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 2863, in from_pretrained
+    raise ImportError(
+ImportError: Using `low_cpu_mem_usage=True` or a `device_map` requires Accelerate: `pip install accelerate`
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /home/huisun/ddpo/runs/attempt-0/wandb/offline-run-20261229_043816-q3kkidep[0m
+[1;34mwandb[0m: Find logs at: [1;35m../runs/attempt-0/wandb/offline-run-20261229_043816-q3kkidep/logs[0m
+I0000 00:00:1798519101.516527    2685 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798519101.516550    2685 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+Traceback (most recent call last):
+  File "/home/huisun/ddpo/venv/bin/accelerate", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/commands/accelerate_cli.py", line 45, in main
+    args.func(args)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/commands/launch.py", line 915, in launch_command
+    simple_launcher(args)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/commands/launch.py", line 578, in simple_launcher
+    raise subprocess.CalledProcessError(returncode=process.returncode, cmd=cmd)
+subprocess.CalledProcessError: Command '['/home/huisun/ddpo/venv/bin/python', 'scripts/train.py', '--config.logdir=/home/huisun/ddpo/runs/attempt-0/logs', '--config.num_epochs=26']' returned non-zero exit status 1.

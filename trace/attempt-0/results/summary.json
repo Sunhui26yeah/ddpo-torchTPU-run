@@ -1,0 +1,15 @@
+{
+ "record_truncated": null,
+ "epochs": 0,
+ "images": 0,
+ "updates": 0,
+ "reward_mean": null,
+ "reward_mean_last50": null,
+ "reward_mean_first50": null,
+ "reward_std_images": null,
+ "clipfrac_mean": null,
+ "clipfrac_first_update": null,
+ "approx_kl_median": null,
+ "all_finite": false,
+ "checkpoints": []
+}
