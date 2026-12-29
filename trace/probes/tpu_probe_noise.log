@@ -1,0 +1,73 @@
+{'base': -99.70841666666666, 'tpu80': -86.74241666666666, 'native': -117.94079166666667}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+fp16 {
+ "unique": 1024,
+ "mean": -0.0016006700119760354,
+ "std": 0.9992171485203801,
+ "max": 3.181640625,
+ "min": -3.486328125,
+ "kurtosis": 2.975594620908382,
+ "P(|z|>2)": 0.044893951416015626,
+ "P(|z|>3)": 0.0029302978515625,
+ "P(|z|>3.3)": 0.00096466064453125,
+ "P(|z|>3.5)": 0.0,
+ "P(|z|>4)": 0.0,
+ "expected_P": {
+  "2": 0.04550026389635842,
+  "3": 0.002699796063260207,
+  "3.3": 0.000966848284767563,
+  "3.5": 0.0004652581580710802,
+  "4": 6.334248366623996e-05
+ },
+ "block8_var_x64(should be 1)": 0.9995110882328727,
+ "image_mean_var_x4096(should be 1)": 1.0247784108467637,
+ "corr": {
+  "col1": -0.00021088302167049906,
+  "row1": 0.00021257994521259283,
+  "chan1": 2.6344256139570986e-05,
+  "call1": 0.00011850533202994982,
+  "call2": -0.000393090139465649,
+  "noise_level": 0.000390625
+ }
+}
+fp32 {
+ "unique": 4546113,
+ "mean": -8.489674074771911e-05,
+ "std": 1.0003703470138852,
+ "max": 5.2201008796691895,
+ "min": -5.419982433319092,
+ "kurtosis": 3.0025392736881042,
+ "P(|z|>2)": 0.045688934326171875,
+ "P(|z|>3)": 0.002708892822265625,
+ "P(|z|>3.3)": 0.000988311767578125,
+ "P(|z|>3.5)": 0.00048187255859375,
+ "P(|z|>4)": 6.0577392578125e-05,
+ "expected_P": {
+  "2": 0.04550026389635842,
+  "3": 0.002699796063260207,
+  "3.3": 0.000966848284767563,
+  "3.5": 0.0004652581580710802,
+  "4": 6.334248366623996e-05
+ },
+ "block8_var_x64(should be 1)": 1.0075496729143836,
+ "image_mean_var_x4096(should be 1)": 0.9954643397730784,
+ "corr": {
+  "col1": 0.00011837559127059111,
+  "row1": 0.0004101633826637536,
+  "chan1": -0.00015896236538153426,
+  "call1": 0.00019125963227315654,
+  "call2": -0.000483673799168848,
+  "noise_level": 0.000390625
+ }
+}
+first fp16 draw equals the cast fp32 draw: False corr -0.0040507083758711815
+num_cache_hits=1600 {99.7%}
+num_compilations=4
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
