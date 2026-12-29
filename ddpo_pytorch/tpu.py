@@ -14,11 +14,15 @@ def is_tpu_available():
 
 
 class TPUGradScaler(torch.amp.GradScaler):
-    """GradScaler without the operator `_amp_foreach_non_finite_check_and_unscale_`, which TorchTPU does not
-    implement: the gradients are checked and unscaled with ordinary operators."""
+    """GradScaler without the two `_amp_*` operators that TorchTPU does not implement. The gradients are checked and
+    unscaled on the TPU with ordinary operators; the scale and its growth counter stay on the CPU, which has the
+    operator that updates them."""
 
     def __init__(self, **kwargs):
         super().__init__("tpu", **kwargs)
+
+    def _lazy_init_scale_growth_tracker(self, dev):
+        super()._lazy_init_scale_growth_tracker(torch.device("cpu"))
 
     def _unscale_grads_(self, optimizer, inv_scale, found_inf, allow_fp16):
         grads = [
