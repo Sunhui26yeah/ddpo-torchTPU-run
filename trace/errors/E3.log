@@ -99,3 +99,16 @@ num_compilations=0
 num_unbounded_dynamic_hits=0
 peak_compilation_memory_bytes=unknown
  04:38:22 up 1 min,  0 users,  load average: 3.34, 1.48, 0.55
+===== occurrence 3 at 2026-12-29T09:39:14Z =====
+ssh: connect to host 35.245.80.64 port 22: Connection refused
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].
