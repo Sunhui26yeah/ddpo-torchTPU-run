@@ -1,0 +1,18 @@
+{
+ "attempt": 0,
+ "type": "smoke",
+ "sha": "a7fcd4a42215ee5f54029d5a8e6c659c830c1735",
+ "branch": "attempt-0",
+ "pr": 12,
+ "start_utc": "2026-12-29T04:37:18Z",
+ "end_utc": "2026-12-29T04:38:23Z",
+ "exit_code": 1,
+ "wall_time_s": 65.36781002,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ImportError: Using `low_cpu_mem_usage=True` or a `device_map` requires Accelerate: `pip install accelerate`",
+ "fixes_issue": null,
+ "opened_issue": [
+  18
+ ]
+}
