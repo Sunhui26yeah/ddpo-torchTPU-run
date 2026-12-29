@@ -1,0 +1,59 @@
+{
+ "attempt": 4,
+ "type": "full",
+ "sha": "94a9fffe591dbe3dfa96dfdd86cab1f9d0c55bdc",
+ "branch": "attempt-4",
+ "pr": 37,
+ "start_utc": "2026-12-29T11:16:08Z",
+ "end_utc": "2026-12-29T14:42:12Z",
+ "exit_code": 0,
+ "wall_time_s": 12364.009374215,
+ "consistency": {
+  "F1 mean reward, all 200 images (kB)": {
+   "metric": "F1 mean reward, all 200 images (kB)",
+   "tpu": -98.9358,
+   "gpu": -95.1956,
+   "difference": 3.7402,
+   "threshold": 20,
+   "pass": true
+  },
+  "F2 mean reward, last 50 epochs (kB)": {
+   "metric": "F2 mean reward, last 50 epochs (kB)",
+   "tpu": -93.9181,
+   "gpu": -92.3303,
+   "difference": 1.5878,
+   "threshold": 28,
+   "pass": true
+  },
+  "F3 mean clipfrac": {
+   "metric": "F3 mean clipfrac",
+   "tpu": 0.0192,
+   "gpu": 0.0208,
+   "difference": 0.0016,
+   "threshold": 0.1,
+   "pass": true
+  },
+  "F4 images, updates, checkpoints, all values finite": {
+   "metric": "F4 images, updates, checkpoints, all values finite",
+   "tpu": [
+    200,
+    200,
+    4,
+    true
+   ],
+   "gpu": [
+    200,
+    200,
+    4,
+    true
+   ],
+   "difference": null,
+   "threshold": "equal",
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": null,
+ "opened_issue": null
+}
