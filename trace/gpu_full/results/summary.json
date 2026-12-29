@@ -1,0 +1,20 @@
+{
+ "record_truncated": null,
+ "epochs": 100,
+ "images": 200,
+ "updates": 200,
+ "reward_mean": -95.19562000000002,
+ "reward_mean_last50": -92.33031000000001,
+ "reward_mean_first50": -98.06093000000003,
+ "reward_std_images": 25.12540459585875,
+ "clipfrac_mean": 0.020799999535083772,
+ "clipfrac_first_update": 0.0,
+ "approx_kl_median": 2.4698305900461293e-10,
+ "all_finite": true,
+ "checkpoints": [
+  "logs/2026.12.29_04.35.25/checkpoints/checkpoint_0",
+  "logs/2026.12.29_04.35.25/checkpoints/checkpoint_1",
+  "logs/2026.12.29_04.35.25/checkpoints/checkpoint_2",
+  "logs/2026.12.29_04.35.25/checkpoints/checkpoint_3"
+ ]
+}
