@@ -1,0 +1,90 @@
+{
+ "prices_usd_per_million": {
+  "input": 4,
+  "cache_write": 8,
+  "cache_read": 0.2,
+  "output": 20
+ },
+ "price_basis": "Claude Opus 5.5 list prices, as set in the migration prompt",
+ "models": {
+  "claude-opus-5-6": 105,
+  "claude-haiku-5-5": 8
+ },
+ "total": {
+  "api_calls": 113,
+  "input_tokens": 256,
+  "cache_write_tokens": 965901,
+  "cache_read_tokens": 18607967,
+  "output_tokens": 164134,
+  "cost_usd": 14.73,
+  "wall_minutes": 838.6,
+  "excluded_run_minutes": 583.0,
+  "excluded_wait_minutes": 189.6,
+  "agent_operation_minutes": 66.0
+ },
+ "phases": {
+  "selection_and_setup": {
+   "start_utc": "2026-12-29T03:57:22Z",
+   "end_utc": "2026-12-29T04:37:18Z",
+   "api_calls": 36,
+   "input_tokens": 78,
+   "cache_write_tokens": 366028,
+   "cache_read_tokens": 4267342,
+   "output_tokens": 73017,
+   "cost_usd": 5.24,
+   "wall_minutes": 39.9,
+   "excluded_run_minutes": 29.6,
+   "excluded_wait_minutes": 0.0,
+   "agent_operation_minutes": 10.3
+  },
+  "migration": {
+   "start_utc": "2026-12-29T04:37:18Z",
+   "end_utc": "2026-12-29T14:42:12Z",
+   "api_calls": 72,
+   "input_tokens": 166,
+   "cache_write_tokens": 404539,
+   "cache_read_tokens": 13510657,
+   "output_tokens": 78403,
+   "cost_usd": 7.51,
+   "wall_minutes": 604.9,
+   "excluded_run_minutes": 553.4,
+   "excluded_wait_minutes": 0.0,
+   "agent_operation_minutes": 51.5
+  },
+  "reporting": {
+   "start_utc": "2026-12-29T14:42:12Z",
+   "end_utc": "2026-12-29T17:55:56Z",
+   "api_calls": 5,
+   "input_tokens": 12,
+   "cache_write_tokens": 195334,
+   "cache_read_tokens": 829968,
+   "output_tokens": 12714,
+   "cost_usd": 1.98,
+   "wall_minutes": 193.7,
+   "excluded_run_minutes": 0.0,
+   "excluded_wait_minutes": 189.6,
+   "agent_operation_minutes": 4.1
+  }
+ },
+ "excluded_run_intervals_utc": [
+  [
+   "2026-12-29T04:07:43Z",
+   "2026-12-29T09:26:00Z"
+  ],
+  [
+   "2026-12-29T10:15:35Z",
+   "2026-12-29T11:14:13Z"
+  ],
+  [
+   "2026-12-29T11:16:08Z",
+   "2026-12-29T14:42:12Z"
+  ]
+ ],
+ "waits_for_user": [
+  [
+   "2026-12-29T14:42:12Z",
+   "2026-12-29T17:51:50Z"
+  ]
+ ],
+ "note": "Operation time excludes every training run from launch to end, as the prompt defines it, although the agent did other work during the GPU and TPU full runs. Usage is counted up to the moment the transcript was copied."
+}
