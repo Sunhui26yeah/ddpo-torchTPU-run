@@ -38,10 +38,40 @@ class TPUGradScaler(torch.amp.GradScaler):
         return {found_inf.device: (~finite).float().to(found_inf.device)}
 
 
+def use_fp32_autocast_ops():
+    """Run the normalization and softmax operators in fp32 under autocast, as CUDA autocast does. TorchTPU's autocast
+    leaves them in fp16."""
+
+    def to_fp32(x):
+        if isinstance(x, torch.Tensor) and x.is_floating_point():
+            return x.float()
+        return x
+
+    def make(op):
+        def fn(*args, **kwargs):
+            autocast_key = torch._C.DispatchKeySet(
+                torch._C.DispatchKey.AutocastPrivateUse1
+            )
+            with torch._C._ExcludeDispatchKeyGuard(autocast_key):
+                return op(
+                    *[to_fp32(a) for a in args],
+                    **{k: to_fp32(v) for k, v in kwargs.items()},
+                )
+
+        return fn
+
+    global _fp32_ops  # the registration lasts as long as this object
+    _fp32_ops = torch.library.Library("aten", "IMPL")
+    for name in ("softmax.int", "group_norm", "layer_norm"):
+        op = getattr(torch.ops.aten, name.split(".")[0])
+        _fp32_ops.impl(name, make(op), "AutocastPrivateUse1")
+
+
 def enable_fp16(accelerator):
     """Give an accelerator created without mixed precision the fp16 state that accelerate only sets up for CUDA."""
     accelerator.state._mixed_precision = "fp16"
     accelerator.scaler = TPUGradScaler()
+    use_fp32_autocast_ops()
 
 
 def wrap_fp16_forward(accelerator, model):
