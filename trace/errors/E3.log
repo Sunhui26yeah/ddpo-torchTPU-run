@@ -1,0 +1,114 @@
+===== occurrence 1 at 2026-12-29T04:01:37Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+Python 3.10.12
+Python 3.12.16
+Python 3.11.18
+/dev/root        97G   33G   65G  34% /
+               total        used        free      shared  buff/cache   available
+Mem:              47           0          45           0           0          45
+24
+biglittledecoder
+bitfit
+cola
+flora
+probe1.py
+req_common.txt
+runs
+snap
+sparseadapter
+tpu_setup.sh
+venv_cola_tpu
+wandb_history.py
+5.9G	/home/huisun/biglittledecoder/hf
+426M	/home/huisun/bitfit/hf
+597M	/home/huisun/flora/hf
+/home/huisun/biglittledecoder/venv
+/home/huisun/bitfit/venv
+/home/huisun/flora/venv
+/home/huisun/sparseadapter/venv
+huggingface
+matplotlib
+motd.legal-displayed
+pip
+uv
+wandb
+/home/huisun/biglittledecoder/hf/hub:
+models--google--mt5-small
+models--kssteven--mT5-large-iwslt2017-de-en
+models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned
+version.txt
+
+/home/huisun/bitfit/hf/hub:
+datasets--glue
+models--bert-base-cased
+version.txt
+
+/home/huisun/flora/hf/hub:
+models--gpt2
+version.txt
+===== occurrence 2 at 2026-12-29T04:36:46Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/absl/app.py", line 355, in _run_main
+    sys.exit(main(argv))
+             ^^^^^^^^^^
+  File "/home/huisun/ddpo/repo/scripts/train.py", line 92, in main
+    pipeline = StableDiffusionPipeline.from_pretrained(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/pipeline_utils.py", line 1063, in from_pretrained
+    loaded_sub_model = load_sub_model(
+                       ^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/pipeline_utils.py", line 451, in load_sub_model
+    loaded_sub_model = load_method(os.path.join(cached_folder, name), **loading_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 2863, in from_pretrained
+    raise ImportError(
+ImportError: Using `low_cpu_mem_usage=True` or a `device_map` requires Accelerate: `pip install accelerate`
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /home/huisun/ddpo/runs/attempt-0/wandb/offline-run-20261229_043816-q3kkidep[0m
+[1;34mwandb[0m: Find logs at: [1;35m../runs/attempt-0/wandb/offline-run-20261229_043816-q3kkidep/logs[0m
+I0000 00:00:1798519101.516527    2685 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798519101.516550    2685 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+ 04:38:22 up 1 min,  0 users,  load average: 3.34, 1.48, 0.55
+===== occurrence 3 at 2026-12-29T09:39:14Z =====
+ssh: connect to host 35.245.80.64 port 22: Connection refused
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].

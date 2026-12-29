@@ -1,0 +1,183 @@
+===== occurrence 1 at 2026-12-29T04:04:25Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ mkdir -p /home/huisun/ddpo
++ cd /home/huisun/ddpo
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo
++ python3.12 -m venv venv
++ venv/bin/python -m pip install -q -U pip uv
++ venv/bin/uv pip install -q --python venv/bin/python torch==2.15.0 torchvision torch_tpu==0.3.0 numpy diffusers==0.17.1 accelerate==0.17 transformers==4.36.2 huggingface_hub==0.25.2 inflect==6.0.4 'pydantic>=1.10.17,<2' ml-collections absl-py wandb safetensors 'setuptools<81' --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
++ venv/bin/uv pip install -q --python venv/bin/python --no-deps -e repo
++ venv/bin/python -m pip check
+ddpo-pytorch 0.0.1 has requirement pydantic==1.10.9, but you have pydantic 1.10.27.
+ddpo-pytorch 0.0.1 has requirement transformers==4.30.2, but you have transformers 4.36.2.
++ true
++ venv/bin/python -m pip list
++ grep -i -E '^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|libtpu|huggingface)'
+accelerate              0.17.0
+diffusers               0.17.1
+huggingface-hub         0.25.2
+libtpu                  0.0.55
+numpy                   2.6.0
+pydantic                1.10.27
+tokenizers              0.15.2
+torch                   2.15.0+cpu
+torch_tpu               0.3.0
+torchvision             0.29.2+cpu
+transformers            4.36.2
+wandb                   0.26.1
++ cd repo
++ ../venv/bin/python -W default -c '
+import torch, torch_tpu; print(torch.__version__)
+from diffusers import StableDiffusionPipeline; from accelerate import Accelerator
+import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb
+x=torch.ones(2,2,device='\''tpu'\''); print((x@x).cpu(), torch.get_float32_matmul_precision())'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798517055.516086    2704 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/ddpo/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798517059.131927    2704 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798517059.137549    2704 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:90: SyntaxWarning: invalid escape sequence '\s'
+  relative_imports = re.findall("^\s*import\s+\.(\S+)\s*$", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:92: SyntaxWarning: invalid escape sequence '\s'
+  relative_imports += re.findall("^\s*from\s+\.(\S+)\s+import", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:134: SyntaxWarning: invalid escape sequence '\s'
+  imports = re.findall("^\s*import\s+(\S+)\s*$", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:136: SyntaxWarning: invalid escape sequence '\s'
+  imports += re.findall("^\s*from\s+(\S+)\s+import", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+I0000 00:00:1798517064.817227    2704 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798517065.263973    2704 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798517065.275356    3186 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798517065.275369    3186 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798517067.328741    2704 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798517067.328762    2704 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+2.15.0+cpu
+tensor([[2., 2.],
+        [2., 2.]]) medium

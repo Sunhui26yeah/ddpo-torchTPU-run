@@ -1,0 +1,44 @@
+===== occurrence 1 at 2026-12-29T04:38:55Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ for v in 4.35.2 4.34.1
++ venv/bin/uv pip install -q --python venv/bin/python transformers==4.35.2
++ venv/bin/python -c '
+import transformers; from transformers.utils import is_accelerate_available as a; print(transformers.__version__, '\''accelerate accepted:'\'', a())'
++ grep 'accepted: True'
++ for v in 4.35.2 4.34.1
++ venv/bin/uv pip install -q --python venv/bin/python transformers==4.34.1
++ venv/bin/python -c '
+import transformers; from transformers.utils import is_accelerate_available as a; print(transformers.__version__, '\''accelerate accepted:'\'', a())'
++ grep 'accepted: True'
++ venv/bin/python -m pip check
+ddpo-pytorch 0.0.1 has requirement pydantic==1.10.9, but you have pydantic 1.10.27.
+ddpo-pytorch 0.0.1 has requirement transformers==4.30.2, but you have transformers 4.34.1.
++ venv/bin/python -m pip list
++ grep -iE '^(transformers|tokenizers|accelerate|huggingface)'
+accelerate              0.17.0
+huggingface-hub         0.17.3
+tokenizers              0.14.1
+transformers            4.34.1
++ HF_HOME=/home/huisun/ddpo/hf
++ venv/bin/python -c '
+import torch; from diffusers import StableDiffusionPipeline
+p=StableDiffusionPipeline.from_pretrained('\''runwayml/stable-diffusion-v1-5'\'',revision='\''main'\''); print('\''loaded'\'', type(p.text_encoder).__name__, sum(q.numel() for q in p.unet.parameters()))'
++ grep -v '^I0000\|libtpu\|^num_\|^peak'
++ tail -15
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/megatron_lm.py", line 32, in <module>
+    from transformers.modeling_outputs import (
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/__init__.py", line 26, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 57, in <module>
+    require_version_core(deps[pkg])
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 117, in require_version_core
+    return require_version(requirement, hint)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 111, in require_version
+    _compare_versions(op, got_ver, want_ver, requirement, pkg, hint)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 44, in _compare_versions
+    raise ImportError(
+ImportError: accelerate>=0.20.3 is required for a normal functioning of this module, but found accelerate==0.17.0.
+Try: pip install transformers -U or pip install -e '.[dev]' if you're working with git main
