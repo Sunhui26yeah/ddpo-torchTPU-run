@@ -13,10 +13,31 @@ def is_tpu_available():
     )
 
 
+class TPUGradScaler(torch.amp.GradScaler):
+    """GradScaler without the operator `_amp_foreach_non_finite_check_and_unscale_`, which TorchTPU does not
+    implement: the gradients are checked and unscaled with ordinary operators."""
+
+    def __init__(self, **kwargs):
+        super().__init__("tpu", **kwargs)
+
+    def _unscale_grads_(self, optimizer, inv_scale, found_inf, allow_fp16):
+        grads = [
+            p.grad
+            for group in optimizer.param_groups
+            for p in group["params"]
+            if p.grad is not None
+        ]
+        inv_scale = inv_scale.item()
+        finite = torch.stack([torch.isfinite(g).all() for g in grads]).all()
+        for g in grads:
+            g.mul_(inv_scale)
+        return {found_inf.device: (~finite).float().to(found_inf.device)}
+
+
 def enable_fp16(accelerator):
     """Give an accelerator created without mixed precision the fp16 state that accelerate only sets up for CUDA."""
     accelerator.state._mixed_precision = "fp16"
-    accelerator.scaler = torch.amp.GradScaler("tpu")
+    accelerator.scaler = TPUGradScaler()
 
 
 def wrap_fp16_forward(accelerator, model):
