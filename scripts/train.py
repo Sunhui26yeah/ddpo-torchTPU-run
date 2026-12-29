@@ -213,6 +213,10 @@ def main(_):
     # cf https://pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-devices
     if config.allow_tf32:
         torch.backends.cuda.matmul.allow_tf32 = True
+    if use_tpu:
+        # TorchTPU's default, "medium", rounds fp16 and fp32 inputs of matrix products and convolutions to bfloat16.
+        # "high" is the precision that allow_tf32 selects on a GPU, and it is exact enough for fp16.
+        torch.set_float32_matmul_precision("high" if config.allow_tf32 else "highest")
 
     # Initialize the optimizer
     if config.train.use_8bit_adam:
