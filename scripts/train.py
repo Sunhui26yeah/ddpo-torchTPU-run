@@ -18,6 +18,7 @@ import ddpo_pytorch.rewards
 from ddpo_pytorch.stat_tracking import PerPromptStatTracker
 from ddpo_pytorch.diffusers_patch.pipeline_with_logprob import pipeline_with_logprob
 from ddpo_pytorch.diffusers_patch.ddim_with_logprob import ddim_step_with_logprob
+from ddpo_pytorch import tpu
 import torch
 import wandb
 from functools import partial
@@ -66,6 +67,11 @@ def main(_):
         automatic_checkpoint_naming=True,
         total_limit=config.num_checkpoint_limit,
     )
+
+    use_tpu = tpu.is_tpu_available()
+    if use_tpu:
+        # accelerate does not detect TorchTPU and would fall back to the CPU
+        os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
 
     accelerator = Accelerator(
         log_with="wandb",
