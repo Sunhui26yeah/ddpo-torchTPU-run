@@ -1,0 +1,171 @@
+# Final main against commit 1 (original code), code only; the record files (SELECTION.md, MIGRATION_LOG.md, REPORT.md, attempts.jsonl, curves.pdf, final_vs_original.diff, trace) are left out.
+# Files changed: 2; lines added: 118; lines deleted: 1
+# Original files modified: scripts/train.py
+# New code files: ddpo_pytorch/tpu.py
+
+diff --git a/ddpo_pytorch/tpu.py b/ddpo_pytorch/tpu.py
+new file mode 100644
+index 0000000..58fb9ee
+--- /dev/null
++++ b/ddpo_pytorch/tpu.py
+@@ -0,0 +1,100 @@
++"""TorchTPU support: what accelerate and torch.cuda.amp do for fp16 training on a GPU, on the `tpu` device."""
++
++import importlib.util
++
++import torch
++from accelerate.utils import convert_outputs_to_fp32
++from diffusers.utils import randn_tensor
++
++
++def is_tpu_available():
++    return (
++        importlib.util.find_spec("torch_tpu") is not None
++        and not torch.cuda.is_available()
++    )
++
++
++class TPUGradScaler(torch.amp.GradScaler):
++    """GradScaler without the two `_amp_*` operators that TorchTPU does not implement. The gradients are checked and
++    unscaled on the TPU with ordinary operators; the scale and its growth counter stay on the CPU, which has the
++    operator that updates them."""
++
++    def __init__(self, **kwargs):
++        super().__init__("tpu", **kwargs)
++
++    def _lazy_init_scale_growth_tracker(self, dev):
++        super()._lazy_init_scale_growth_tracker(torch.device("cpu"))
++
++    def _unscale_grads_(self, optimizer, inv_scale, found_inf, allow_fp16):
++        grads = [
++            p.grad
++            for group in optimizer.param_groups
++            for p in group["params"]
++            if p.grad is not None
++        ]
++        inv_scale = inv_scale.item()
++        finite = torch.stack([torch.isfinite(g).all() for g in grads]).all()
++        for g in grads:
++            g.mul_(inv_scale)
++        return {found_inf.device: (~finite).float().to(found_inf.device)}
++
++
++def use_fp32_autocast_ops():
++    """Run the normalization and softmax operators in fp32 under autocast, as CUDA autocast does. TorchTPU's autocast
++    leaves them in fp16."""
++
++    def to_fp32(x):
++        if isinstance(x, torch.Tensor) and x.is_floating_point():
++            return x.float()
++        return x
++
++    def make(op):
++        def fn(*args, **kwargs):
++            autocast_key = torch._C.DispatchKeySet(
++                torch._C.DispatchKey.AutocastPrivateUse1
++            )
++            with torch._C._ExcludeDispatchKeyGuard(autocast_key):
++                return op(
++                    *[to_fp32(a) for a in args],
++                    **{k: to_fp32(v) for k, v in kwargs.items()},
++                )
++
++        return fn
++
++    global _fp32_ops  # the registration lasts as long as this object
++    _fp32_ops = torch.library.Library("aten", "IMPL")
++    for name in ("softmax.int", "group_norm", "layer_norm"):
++        op = getattr(torch.ops.aten, name.split(".")[0])
++        _fp32_ops.impl(name, make(op), "AutocastPrivateUse1")
++
++
++def use_fp32_noise():
++    """Draw the sampler's noise in fp32 and cast it to the requested dtype. TorchTPU's fp16 normal generator returns only
++    1,024 distinct values, none beyond 3.5 standard deviations."""
++    from diffusers.pipelines.stable_diffusion import pipeline_stable_diffusion
++    from ddpo_pytorch.diffusers_patch import ddim_with_logprob
++
++    # the initial latents and the noise of each DDIM step
++    for module in (pipeline_stable_diffusion, ddim_with_logprob):
++        module.randn_tensor = _fp32_randn_tensor
++
++
++def _fp32_randn_tensor(shape, generator=None, device=None, dtype=None, layout=None):
++    noise = randn_tensor(shape, generator, device, torch.float32, layout)
++    return noise if dtype is None else noise.to(dtype)
++
++
++def enable_fp16(accelerator):
++    """Give an accelerator created without mixed precision the fp16 state that accelerate only sets up for CUDA."""
++    accelerator.state._mixed_precision = "fp16"
++    accelerator.scaler = TPUGradScaler()
++    use_fp32_autocast_ops()
++
++
++def wrap_fp16_forward(accelerator, model):
++    """The part of `accelerator.prepare` that depends on CUDA: fp16 autocast around forward, fp32 outputs."""
++    accelerator.native_amp = True  # lets clip_grad_norm_ unscale the gradients
++    model.forward = convert_outputs_to_fp32(
++        torch.autocast("tpu", dtype=torch.float16)(model.forward)
++    )
++    return model
+diff --git a/scripts/train.py b/scripts/train.py
+index 2c876b1..ab4b41c 100644
+--- a/scripts/train.py
++++ b/scripts/train.py
+@@ -18,6 +18,7 @@ import ddpo_pytorch.rewards
+ from ddpo_pytorch.stat_tracking import PerPromptStatTracker
+ from ddpo_pytorch.diffusers_patch.pipeline_with_logprob import pipeline_with_logprob
+ from ddpo_pytorch.diffusers_patch.ddim_with_logprob import ddim_step_with_logprob
++from ddpo_pytorch import tpu
+ import torch
+ import wandb
+ from functools import partial
+@@ -67,9 +68,16 @@ def main(_):
+         total_limit=config.num_checkpoint_limit,
+     )
+ 
++    use_tpu = tpu.is_tpu_available()
++    if use_tpu:
++        # accelerate does not detect TorchTPU and would fall back to the CPU
++        os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
++    # accelerate sets up fp16 for CUDA only; on the TPU it is set up right after this call
++    tpu_fp16 = use_tpu and config.mixed_precision == "fp16"
++
+     accelerator = Accelerator(
+         log_with="wandb",
+-        mixed_precision=config.mixed_precision,
++        mixed_precision="no" if tpu_fp16 else config.mixed_precision,
+         project_config=accelerator_config,
+         # we always accumulate gradients across timesteps; we want config.train.gradient_accumulation_steps to be the
+         # number of *samples* we accumulate across, so we need to multiply by the number of training timesteps to get
+@@ -77,6 +85,8 @@ def main(_):
+         gradient_accumulation_steps=config.train.gradient_accumulation_steps
+         * num_train_timesteps,
+     )
++    if tpu_fp16:
++        tpu.enable_fp16(accelerator)
+     if accelerator.is_main_process:
+         accelerator.init_trackers(
+             project_name="ddpo-pytorch",
+@@ -203,6 +213,11 @@ def main(_):
+     # cf https://pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-devices
+     if config.allow_tf32:
+         torch.backends.cuda.matmul.allow_tf32 = True
++    if use_tpu:
++        # TorchTPU's default, "medium", rounds fp16 and fp32 inputs of matrix products and convolutions to bfloat16.
++        # "high" is the precision that allow_tf32 selects on a GPU, and it is exact enough for fp16.
++        torch.set_float32_matmul_precision("high" if config.allow_tf32 else "highest")
++        tpu.use_fp32_noise()
+ 
+     # Initialize the optimizer
+     if config.train.use_8bit_adam:
+@@ -256,6 +271,8 @@ def main(_):
+ 
+     # Prepare everything with our `accelerator`.
+     unet, optimizer = accelerator.prepare(unet, optimizer)
++    if tpu_fp16:
++        unet = tpu.wrap_fp16_forward(accelerator, unet)
+ 
+     # executor to perform callbacks asynchronously. this is beneficial for the llava callbacks which makes a request to a
+     # remote server running llava inference.
