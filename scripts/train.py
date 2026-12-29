@@ -72,10 +72,12 @@ def main(_):
     if use_tpu:
         # accelerate does not detect TorchTPU and would fall back to the CPU
         os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
+    # accelerate sets up fp16 for CUDA only; on the TPU it is set up right after this call
+    tpu_fp16 = use_tpu and config.mixed_precision == "fp16"
 
     accelerator = Accelerator(
         log_with="wandb",
-        mixed_precision=config.mixed_precision,
+        mixed_precision="no" if tpu_fp16 else config.mixed_precision,
         project_config=accelerator_config,
         # we always accumulate gradients across timesteps; we want config.train.gradient_accumulation_steps to be the
         # number of *samples* we accumulate across, so we need to multiply by the number of training timesteps to get
@@ -83,6 +85,8 @@ def main(_):
         gradient_accumulation_steps=config.train.gradient_accumulation_steps
         * num_train_timesteps,
     )
+    if tpu_fp16:
+        tpu.enable_fp16(accelerator)
     if accelerator.is_main_process:
         accelerator.init_trackers(
             project_name="ddpo-pytorch",
@@ -262,6 +266,8 @@ def main(_):
 
     # Prepare everything with our `accelerator`.
     unet, optimizer = accelerator.prepare(unet, optimizer)
+    if tpu_fp16:
+        unet = tpu.wrap_fp16_forward(accelerator, unet)
 
     # executor to perform callbacks asynchronously. this is beneficial for the llava callbacks which makes a request to a
     # remote server running llava inference.
