@@ -1,0 +1,1046 @@
+Every setup step on both VMs, in order, failed ones included. Multi-line commands are joined with ";".
+
+===== 2026-12-29T040137Z | tpu VM | probe | exit=0
+$ python3 --version; python3.12 --version; python3.11 --version; df -h / | tail -1; free -g | head -2; nproc; ls ~; du -sh ~/*/hf 2>/dev/null; ls -d ~/*/venv; ls ~/.cache 2>/dev/null; ls ~/*/hf/hub 2>/dev/null
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+Python 3.10.12
+Python 3.12.16
+Python 3.11.18
+/dev/root        97G   33G   65G  34% /
+               total        used        free      shared  buff/cache   available
+Mem:              47           0          45           0           0          45
+24
+biglittledecoder
+bitfit
+cola
+flora
+probe1.py
+req_common.txt
+runs
+snap
+sparseadapter
+tpu_setup.sh
+venv_cola_tpu
+wandb_history.py
+5.9G	/home/huisun/biglittledecoder/hf
+426M	/home/huisun/bitfit/hf
+597M	/home/huisun/flora/hf
+/home/huisun/biglittledecoder/venv
+/home/huisun/bitfit/venv
+/home/huisun/flora/venv
+/home/huisun/sparseadapter/venv
+huggingface
+matplotlib
+motd.legal-displayed
+pip
+uv
+wandb
+/home/huisun/biglittledecoder/hf/hub:
+models--google--mt5-small
+models--kssteven--mT5-large-iwslt2017-de-en
+models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned
+version.txt
+
+/home/huisun/bitfit/hf/hub:
+datasets--glue
+models--bert-base-cased
+version.txt
+
+/home/huisun/flora/hf/hub:
+models--gpt2
+version.txt
+
+===== 2026-12-29T040224Z | tpu VM | setup_env | exit=0
+$ set -ex;mkdir -p ~/ddpo && cd ~/ddpo;[ -d repo ] || git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo;python3.12 -m venv venv;venv/bin/python -m pip install -q -U pip uv;venv/bin/uv pip install -q --python venv/bin/python torch==2.15.0 torchvision torch_tpu==0.3.0 numpy "diffusers==0.17.1" "accelerate==0.17" "transformers==4.36.2" "huggingface_hub==0.25.2" "inflect==6.0.4" "pydantic>=1.10.17,<2" ml-collections absl-py wandb safetensors "setuptools<81" --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match;venv/bin/uv pip install -q --python venv/bin/python --no-deps -e repo;venv/bin/python -m pip check || true;venv/bin/python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|libtpu|huggingface)";cd repo && ../venv/bin/python -W default -c ";import torch, torch_tpu; print(torch.__version__);from diffusers import StableDiffusionPipeline; from accelerate import Accelerator;import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb;x=torch.ones(2,2,device='tpu'); print((x@x).cpu(), torch.get_float32_matmul_precision())"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ mkdir -p /home/huisun/ddpo
++ cd /home/huisun/ddpo
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo
++ python3.12 -m venv venv
++ venv/bin/python -m pip install -q -U pip uv
++ venv/bin/uv pip install -q --python venv/bin/python torch==2.15.0 torchvision torch_tpu==0.3.0 numpy diffusers==0.17.1 accelerate==0.17 transformers==4.36.2 huggingface_hub==0.25.2 inflect==6.0.4 'pydantic>=1.10.17,<2' ml-collections absl-py wandb safetensors 'setuptools<81' --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
++ venv/bin/uv pip install -q --python venv/bin/python --no-deps -e repo
++ venv/bin/python -m pip check
+ddpo-pytorch 0.0.1 has requirement pydantic==1.10.9, but you have pydantic 1.10.27.
+ddpo-pytorch 0.0.1 has requirement transformers==4.30.2, but you have transformers 4.36.2.
++ true
++ venv/bin/python -m pip list
++ grep -i -E '^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|libtpu|huggingface)'
+accelerate              0.17.0
+diffusers               0.17.1
+huggingface-hub         0.25.2
+libtpu                  0.0.55
+numpy                   2.6.0
+pydantic                1.10.27
+tokenizers              0.15.2
+torch                   2.15.0+cpu
+torch_tpu               0.3.0
+torchvision             0.29.2+cpu
+transformers            4.36.2
+wandb                   0.26.1
++ cd repo
++ ../venv/bin/python -W default -c '
+import torch, torch_tpu; print(torch.__version__)
+from diffusers import StableDiffusionPipeline; from accelerate import Accelerator
+import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb
+x=torch.ones(2,2,device='\''tpu'\''); print((x@x).cpu(), torch.get_float32_matmul_precision())'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798517055.516086    2704 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/ddpo/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798517059.131927    2704 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798517059.137549    2704 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:90: SyntaxWarning: invalid escape sequence '\s'
+  relative_imports = re.findall("^\s*import\s+\.(\S+)\s*$", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:92: SyntaxWarning: invalid escape sequence '\s'
+  relative_imports += re.findall("^\s*from\s+\.(\S+)\s+import", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:134: SyntaxWarning: invalid escape sequence '\s'
+  imports = re.findall("^\s*import\s+(\S+)\s*$", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/utils/dynamic_modules_utils.py:136: SyntaxWarning: invalid escape sequence '\s'
+  imports += re.findall("^\s*from\s+(\S+)\s+import", content, flags=re.MULTILINE)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if.py:102: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img.py:126: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_img2img_superresolution.py:130: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting.py:129: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_inpainting_superresolution.py:132: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\)'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\('
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\]'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\['
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\}'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\{'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\|'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\/'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/pipelines/deepfloyd_if/pipeline_if_superresolution.py:88: SyntaxWarning: invalid escape sequence '\*'
+  r"[" + "#®•©™&@·º½¾¿¡§~" + "\)" + "\(" + "\]" + "\[" + "\}" + "\{" + "\|" + "\\" + "\/" + "\*" + r"]{1,}"
+I0000 00:00:1798517064.817227    2704 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798517065.263973    2704 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798517065.275356    3186 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798517065.275369    3186 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798517067.328741    2704 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798517067.328762    2704 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+2.15.0+cpu
+tensor([[2., 2.],
+        [2., 2.]]) medium
+
+===== 2026-12-29T040224Z | tpu VM | setup_model | exit=0
+$ set -ex;mkdir -p ~/ddpo && cd ~/ddpo;[ -d repo ] || git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo;python3.12 -m venv venv;venv/bin/python -m pip install -q -U pip uv;venv/bin/uv pip install -q --python venv/bin/python torch==2.15.0 torchvision torch_tpu==0.3.0 numpy "diffusers==0.17.1" "accelerate==0.17" "transformers==4.36.2" "huggingface_hub==0.25.2" "inflect==6.0.4" "pydantic>=1.10.17,<2" ml-collections absl-py wandb safetensors "setuptools<81" --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match;venv/bin/uv pip install -q --python venv/bin/python --no-deps -e repo;venv/bin/python -m pip check || true;venv/bin/python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|libtpu|huggingface)";cd repo && ../venv/bin/python -W default -c ";import torch, torch_tpu; print(torch.__version__);from diffusers import StableDiffusionPipeline; from accelerate import Accelerator;import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb;x=torch.ones(2,2,device='tpu'); print((x@x).cpu(), torch.get_float32_matmul_precision())"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ mkdir -p /home/huisun/ddpo/hf
++ date -u
+Tue Dec 29 04:02:26 UTC 2026
++ HF_HOME=/home/huisun/ddpo/hf
++ /home/huisun/flora/venv/bin/python -c '
+from huggingface_hub import snapshot_download
+print(snapshot_download('\''runwayml/stable-diffusion-v1-5'\'', allow_patterns=['\''*.json'\'','\''*/*.json'\'','\''tokenizer/*'\'','\''*/model.safetensors'\'','\''*/diffusion_pytorch_model.safetensors'\''], max_workers=8))'
+
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]
+Fetching 15 files:  53%|█████▎    | 8/15 [00:01<00:00,  7.56it/s]
+Fetching 15 files:  67%|██████▋   | 10/15 [00:01<00:00,  9.45it/s]
+Fetching 15 files:  67%|██████▋   | 10/15 [00:01<00:00,  9.44it/s]
+Fetching 15 files:  73%|███████▎  | 11/15 [00:20<00:07,  1.82s/it]
+Fetching 15 files:  80%|████████  | 12/15 [00:27<00:06,  2.31s/it]
+Fetching 15 files:  87%|████████▋ | 13/15 [00:39<00:06,  3.01s/it]
+Fetching 15 files:  93%|█████████▎| 14/15 [00:56<00:04,  4.01s/it]/home/huisun/ddpo/hf/hub/models--runwayml--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+Tue Dec 29 04:04:08 UTC 2026
+5.2G	/home/huisun/ddpo/hf
+
+Fetching 15 files: 100%|██████████| 15/15 [01:31<00:00,  6.08s/it]
+Fetching 15 files: 100%|██████████| 15/15 [01:31<00:00,  6.08s/it]
++ date -u
++ du -sh /home/huisun/ddpo/hf
+
+===== 2026-12-29T040506Z | gpu VM | setup_env | exit=1
+$ set -ex;mkdir -p ~/ddpo && cd ~/ddpo; df -h / | tail -1; python3 --version; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader;[ -d repo ] || git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo;python3 -m venv venv;venv/bin/python -m pip install -q -U pip uv;venv/bin/uv pip install -q --python venv/bin/python torch==2.1.1 torchvision==0.16.1 "numpy<2" "huggingface_hub==0.19.4" "wandb==0.16.0" "setuptools<70" -e repo;venv/bin/python -m pip check || true;venv/bin/python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|huggingface)";cd repo && ../venv/bin/python -c ";import torch; print(torch.__version__, torch.cuda.get_device_name(0));from diffusers import StableDiffusionPipeline; from accelerate import Accelerator;import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb; print('ok')"
+--- output
++ mkdir -p /home/huisun/ddpo
++ cd /home/huisun/ddpo
++ df -h /
++ tail -1
+/dev/root       146G   59G   87G  41% /
++ python3 --version
+Python 3.10.12
++ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+NVIDIA L4, 23034 MiB, 580.196.07
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo
++ python3 -m venv venv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/huisun/ddpo/venv/bin/python3
+
+
+===== 2026-12-29T040506Z | gpu VM | setup_model | exit=1
+$ set -ex;mkdir -p ~/ddpo && cd ~/ddpo; df -h / | tail -1; python3 --version; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader;[ -d repo ] || git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo;python3 -m venv venv;venv/bin/python -m pip install -q -U pip uv;venv/bin/uv pip install -q --python venv/bin/python torch==2.1.1 torchvision==0.16.1 "numpy<2" "huggingface_hub==0.19.4" "wandb==0.16.0" "setuptools<70" -e repo;venv/bin/python -m pip check || true;venv/bin/python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|huggingface)";cd repo && ../venv/bin/python -c ";import torch; print(torch.__version__, torch.cuda.get_device_name(0));from diffusers import StableDiffusionPipeline; from accelerate import Accelerator;import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb; print('ok')"
+--- output
++ mkdir -p /home/huisun/ddpo/hf
++ python3 -m venv /home/huisun/ddpo/dlvenv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/huisun/ddpo/dlvenv/bin/python3
+
++ date -u
+Tue Dec 29 04:05:08 UTC 2026
++ HF_HOME=/home/huisun/ddpo/hf
++ HF_HUB_DISABLE_PROGRESS_BARS=1
++ /home/huisun/ddpo/dlvenv/bin/python -c '
+from huggingface_hub import snapshot_download
+print(snapshot_download('\''runwayml/stable-diffusion-v1-5'\'', allow_patterns=['\''*.json'\'','\''*/*.json'\'','\''tokenizer/*'\'','\''*/model.safetensors'\'','\''*/diffusion_pytorch_model.safetensors'\''], max_workers=8))'
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+ModuleNotFoundError: No module named 'huggingface_hub'
+
+===== 2026-12-29T040527Z | gpu VM | setup_env2 | exit=0
+$ set -ex;export PATH=$HOME/.local/bin:$PATH; command -v uv || python3 -m pip install -q --user uv;cd ~/ddpo; rm -rf venv; uv venv -q --python 3.10 venv;uv pip install -q --python venv/bin/python torch==2.1.1 torchvision==0.16.1 "numpy<2" "huggingface_hub==0.19.4" "wandb==0.16.0" "setuptools<70" pip -e repo;venv/bin/python -m pip check || true;venv/bin/python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|huggingface)";cd repo && ../venv/bin/python -c ";import torch; print(torch.__version__, torch.cuda.get_device_name(0));from diffusers import StableDiffusionPipeline; from accelerate import Accelerator;import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb; print('ok')"
+--- output
+/home/huisun/.local/bin/uv
++ export PATH=/home/huisun/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
++ PATH=/home/huisun/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
++ command -v uv
++ cd /home/huisun/ddpo
++ rm -rf venv
++ uv venv -q --python 3.10 venv
++ uv pip install -q --python venv/bin/python torch==2.1.1 torchvision==0.16.1 'numpy<2' huggingface_hub==0.19.4 wandb==0.16.0 'setuptools<70' pip -e repo
++ venv/bin/python -m pip check
+No broken requirements found.
++ venv/bin/python -m pip list
++ grep -i -E '^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|huggingface)'
+accelerate               0.17.0
+diffusers                0.17.1
+huggingface-hub          0.19.4
+numpy                    1.26.4
+pydantic                 1.10.9
+tokenizers               0.13.3
+torch                    2.1.1
+torchvision              0.16.1
+transformers             4.30.2
+wandb                    0.16.0
++ cd repo
++ ../venv/bin/python -c '
+import torch; print(torch.__version__, torch.cuda.get_device_name(0))
+from diffusers import StableDiffusionPipeline; from accelerate import Accelerator
+import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb; print('\''ok'\'')'
+2.1.1+cu121 NVIDIA L4
+ok
+
+===== 2026-12-29T040527Z | gpu VM | setup_model2 | exit=0
+$ set -ex;export PATH=$HOME/.local/bin:$PATH; command -v uv || python3 -m pip install -q --user uv;cd ~/ddpo; rm -rf venv; uv venv -q --python 3.10 venv;uv pip install -q --python venv/bin/python torch==2.1.1 torchvision==0.16.1 "numpy<2" "huggingface_hub==0.19.4" "wandb==0.16.0" "setuptools<70" pip -e repo;venv/bin/python -m pip check || true;venv/bin/python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|transformers|tokenizers|diffusers|accelerate|pydantic|wandb|huggingface)";cd repo && ../venv/bin/python -c ";import torch; print(torch.__version__, torch.cuda.get_device_name(0));from diffusers import StableDiffusionPipeline; from accelerate import Accelerator;import ddpo_pytorch.prompts, ddpo_pytorch.rewards, wandb; print('ok')"
+--- output
+/home/huisun/.local/bin/uv
+Tue Dec 29 04:05:28 UTC 2026
+/home/huisun/ddpo/hf/hub/models--runwayml--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+Tue Dec 29 04:05:50 UTC 2026
+5.2G	/home/huisun/ddpo/hf
+
+===== 2026-12-29T040852Z | tpu VM | probe_pkgs | exit=0
+$ cd ~/ddpo/venv/lib/python3.12/site-packages; tar czf ~/ddpo/pk.tgz --exclude="*.so*" --exclude=__pycache__ torch_tpu accelerate diffusers/models diffusers/loaders.py; ls -la ~/ddpo/pk.tgz
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+-rw-rw-r-- 1 huisun huisun 621820 Dec 29 04:08 /home/huisun/ddpo/pk.tgz
+
+===== 2026-12-29T041213Z | tpu VM | probe_ops | exit=0
+$ chmod +x ~/ddpo/run_exp.sh; cd ~/ddpo && venv/bin/python probe_ops.py 2>&1 | grep -v "^I0000\|libtpu\|^num_\|^peak"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+manual_seed seeds tpu: True
+randperm tensor([3, 2, 4, 1, 0])
+autocast dtype torch.float16
+linear f32                       -> torch.float16
+conv2d                           -> torch.float16
+matmul f32                       -> torch.float16
+bmm f32                          -> torch.float16
+baddbmm f32                      -> torch.float16
+softmax f16                      -> torch.float16
+group_norm f16                   -> torch.float16
+layer_norm f16                   -> torch.float16
+silu f16                         -> torch.float16
+gelu f16                         -> torch.float16
+add f16+f32                      -> torch.float32
+interp f16                       -> torch.float16
+medium torch.float16 rel err matmul 2.38e-03 conv 2.30e-03
+medium torch.float32 rel err matmul 2.35e-03 conv 2.28e-03
+/home/huisun/ddpo/probe_ops.py:20: UserWarning: //TorchTpu/Performance// TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  print(p,d,'rel err matmul %.2e'%e(A.to('tpu',d)@A.to('tpu',d),cA@cA),'conv %.2e'%e(F.conv2d(X.to('tpu',d),K.to('tpu',d)),F.conv2d(cX,cK)),flush=True)
+high torch.float16 rel err matmul 1.77e-04 conv 1.77e-04
+high torch.float32 rel err matmul 1.27e-05 conv 1.37e-05
+highest torch.float16 rel err matmul 1.77e-04 conv 1.77e-04
+highest torch.float32 rel err matmul 4.96e-08 conv 5.18e-08
+GradScaler (skip on inf)         FAIL RuntimeError: operator 'aten::_amp_foreach_non_finite_check_and_unscale_' is not implemented for TPU. Please file a feature request
+
+
+===== 2026-12-29T041324Z | tpu VM | probe_unet | exit=0
+$ cd ~/ddpo && timeout 100 venv/bin/python probe_unet.py 6 2>&1 | grep -v "^I0000\|libtpu\|^num_\|^peak"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+lora params 797184
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134: UserWarning: //TorchTpu/Performance// TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return F.linear(input, self.weight, self.bias)
+https://symbolize.stripped_domain/r/?trace=7c6206b1e81d,7c6206a424af,7c61a770321a,7c61a770342d,7c61a7704998,7c61a7704d0b,7c61a7707138,7c61aa03eb2d,7c61a79cbe31,7c61a0de609e,7c61a1656d6e,7c61a1654ef2,7c61a16543c3,7c61a161a182,7c61a15f6f31,7c61a0ff3273,7c61f1767c01&map= 
+*** SIGTERM received by PID 3331 (TID 3331) on cpu 19, si_code=0, from PID 3329; stack trace: ***
+PC: @     0x7c6206b1e81d  (unknown)  syscall
+    @     0x7c619ef2e2da       1888  FailureSignalHandler()
+    @     0x7c6206a424b0  (unknown)  (unknown)
+    @     0x7c61a770321b         48  absl::lts_20260526::synchronization_internal::FutexWaiter::Wait()
+    @     0x7c61a770342e         32  AbslInternalPerThreadSemWait_lts_20260526
+    @     0x7c61a7704999         48  absl::lts_20260526::Mutex::Block()
+    @     0x7c61a7704d0c        128  absl::lts_20260526::Mutex::LockSlowWithDeadline()
+    @     0x7c61a7707139         64  absl::lts_20260526::Notification::WaitForNotification()
+    @     0x7c61aa03eb2e         48  tsl::BlockUntilReady()
+    @     0x7c61a79cbe32         64  tsl::internal::FutureBase<>::BlockUntilReady<>()
+    @     0x7c61a0de609f        128  torch_tpu::EventSnapshot::Synchronize()
+    @     0x7c61a1656d6f        512  torch_tpu::(anonymous namespace)::CopyDeviceBufferRefToCpuPtrImpl()
+    @     0x7c61a1654ef3        160  torch_tpu::(anonymous namespace)::CopyTpuToCpuStorageDirect()
+    @     0x7c61a16543c4        256  torch_tpu::CopyTpuToCpu()
+    @     0x7c61a161a183        336  torch_tpu::CopyTensor()
+    @     0x7c61a15f6f32        624  torch_tpu::AtenToCopy()
+    @     0x7c61a0ff3274         48  c10::impl::wrap_kernel_functor_unboxed_<>::call()
+    @     0x7c61f1767c02  (unknown)  at::_ops::_to_copy::redispatch()
+https://symbolize.stripped_domain/r/?trace=7c6206b1e81d,7c619ef2e2d9,7c6206a424af,7c61a770321a,7c61a770342d,7c61a7704998,7c61a7704d0b,7c61a7707138,7c61aa03eb2d,7c61a79cbe31,7c61a0de609e,7c61a1656d6e,7c61a1654ef2,7c61a16543c3,7c61a161a182,7c61a15f6f31,7c61a0ff3273,7c61f1767c01&map= 
+E1229 04:15:07.221231    3331 coredump_hook.cc:248] RAW: Remote crash gathering disabled for SIGTERM.
+E1229 04:15:08.857400    3331 process_state.cc:952] RAW: Raising signal 15 with default behavior
+
+===== 2026-12-29T041525Z | tpu VM | probe_unet_bg | exit=0
+$ cd ~/ddpo && (setsid nohup venv/bin/python probe_unet.py 4 > unet.log 2>&1 < /dev/null &); for i in $(seq 1 17); do sleep 5; echo "$(date +%T) $(grep -E "^[0-9]+ sample|Error|lora" unet.log | tail -1)"; done; top -bn1 | head -9 | tail -3
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+04:15:32 
+04:15:38 lora params 797184
+04:15:43 lora params 797184
+04:15:48 lora params 797184
+04:15:53 lora params 797184
+04:15:58 lora params 797184
+04:16:03 lora params 797184
+04:16:08 lora params 797184
+04:16:13 lora params 797184
+04:16:18 lora params 797184
+04:16:23 lora params 797184
+04:16:28 lora params 797184
+04:16:33 lora params 797184
+04:16:38 lora params 797184
+04:16:43 lora params 797184
+04:16:48 lora params 797184
+04:16:53 3 sample 0.25s train 0.41s torch.float16 torch.float16 -0.0014343911316245794 0.020198754966259003 932.3416137695312 8.52 GiB peak
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2517 10001     20   0 1559900 178984 115072 S   5.9   0.4   0:00.37 otelcol+
+   8138 huisun    20   0   26264  12360   5220 R   5.9   0.0   0:00.02 top
+
+===== 2026-12-29T041717Z | tpu VM | probe_amp | exit=0
+$ cd ~/ddpo && grep -E "^[0-9]+ sample" unet.log; venv/bin/python probe_amp.py 2>&1 | grep -v "^I0000\|libtpu\|^num_\|^peak"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+0 sample 38.79s train 32.12s torch.float16 torch.float16 -0.001968750264495611 0.020181527361273766 240.9932098388672 8.45 GiB peak
+1 sample 0.26s train 0.42s torch.float16 torch.float16 -0.001942816423252225 0.02018583193421364 476.42462158203125 8.49 GiB peak
+2 sample 0.25s train 0.42s torch.float16 torch.float16 -0.0017076670192182064 0.020191477611660957 706.861572265625 8.52 GiB peak
+3 sample 0.25s train 0.41s torch.float16 torch.float16 -0.0014343911316245794 0.020198754966259003 932.3416137695312 8.52 GiB peak
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+scaler cpu ref -> ([(7.4833149909973145, 65536.0, [0.8990000486373901, 1.8980000019073486, 2.8970000743865967]), (inf, 32768.0, [0.8990000486373901, 1.8980000019073486, 2.8970000743865967]), (14.312631607055664, 32768.0, [0.7983096241950989, 1.7961227893829346, 2.794078826904297])], {'scale': 32768.0, 'growth_factor': 2.0, 'backoff_factor': 0.5, 'growth_interval': 2000, '_growth_tracker': 1})
+scaler tpu FAIL RuntimeError operator 'aten::_amp_update_scale_' is not implemented for TPU. Please file a feature request
+register -> ok
+gn -> torch.float32
+sm -> torch.float32
+ln -> torch.float32
+gn backward -> torch.float16
+no autocast -> (torch.float16, torch.float16)
+tpu rng state -> torch.Size([16])
+cuda rng state all -> []
+gather -> tensor(3.)
+
+
+===== 2026-12-29T043849Z | tpu VM | setup_transformers | exit=0
+$ cd ~/ddpo; set -x;for v in 4.35.2 4.34.1; do;venv/bin/uv pip install -q --python venv/bin/python transformers==$v || continue;venv/bin/python -c ";import transformers; from transformers.utils import is_accelerate_available as a; print(transformers.__version__, 'accelerate accepted:', a())"  2>/dev/null | grep "accepted: True" && break;done;venv/bin/python -m pip check; venv/bin/python -m pip list 2>/dev/null | grep -iE "^(transformers|tokenizers|accelerate|huggingface)";HF_HOME=~/ddpo/hf venv/bin/python -c ";import torch; from diffusers import StableDiffusionPipeline;p=StableDiffusionPipeline.from_pretrained('runwayml/stable-diffusion-v1-5',revision='main'); print('loaded', type(p.text_encoder).__name__, sum(q.numel() for q in p.unet.parameters()))" 2>&1 | grep -v "^I0000\|libtpu\|^num_\|^peak" | tail -15
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ for v in 4.35.2 4.34.1
++ venv/bin/uv pip install -q --python venv/bin/python transformers==4.35.2
++ venv/bin/python -c '
+import transformers; from transformers.utils import is_accelerate_available as a; print(transformers.__version__, '\''accelerate accepted:'\'', a())'
++ grep 'accepted: True'
++ for v in 4.35.2 4.34.1
++ venv/bin/uv pip install -q --python venv/bin/python transformers==4.34.1
++ venv/bin/python -c '
+import transformers; from transformers.utils import is_accelerate_available as a; print(transformers.__version__, '\''accelerate accepted:'\'', a())'
++ grep 'accepted: True'
++ venv/bin/python -m pip check
+ddpo-pytorch 0.0.1 has requirement pydantic==1.10.9, but you have pydantic 1.10.27.
+ddpo-pytorch 0.0.1 has requirement transformers==4.30.2, but you have transformers 4.34.1.
++ venv/bin/python -m pip list
++ grep -iE '^(transformers|tokenizers|accelerate|huggingface)'
+accelerate              0.17.0
+huggingface-hub         0.17.3
+tokenizers              0.14.1
+transformers            4.34.1
++ HF_HOME=/home/huisun/ddpo/hf
++ venv/bin/python -c '
+import torch; from diffusers import StableDiffusionPipeline
+p=StableDiffusionPipeline.from_pretrained('\''runwayml/stable-diffusion-v1-5'\'',revision='\''main'\''); print('\''loaded'\'', type(p.text_encoder).__name__, sum(q.numel() for q in p.unet.parameters()))'
++ grep -v '^I0000\|libtpu\|^num_\|^peak'
++ tail -15
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/megatron_lm.py", line 32, in <module>
+    from transformers.modeling_outputs import (
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/__init__.py", line 26, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 57, in <module>
+    require_version_core(deps[pkg])
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 117, in require_version_core
+    return require_version(requirement, hint)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 111, in require_version
+    _compare_versions(op, got_ver, want_ver, requirement, pkg, hint)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 44, in _compare_versions
+    raise ImportError(
+ImportError: accelerate>=0.20.3 is required for a normal functioning of this module, but found accelerate==0.17.0.
+Try: pip install transformers -U or pip install -e '.[dev]' if you're working with git main
+
+===== 2026-12-29T043907Z | tpu VM | probe_accel | exit=0
+$ cd ~/ddpo; for m in none env; do echo == $m; venv/bin/python probe_accel.py $m 2>&1 | grep -v "^I0000\|libtpu\|^num_\|^peak\|pkg_resources\|pytree" | tail -6; done; echo == draft; venv/bin/python probe_draft.py 2>&1 | grep -v "^I0000\|libtpu\|^num_\|^peak\|pkg_resources\|pytree" | tail -40
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+== none
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 111, in require_version
+    _compare_versions(op, got_ver, want_ver, requirement, pkg, hint)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 44, in _compare_versions
+    raise ImportError(
+ImportError: accelerate>=0.20.3 is required for a normal functioning of this module, but found accelerate==0.17.0.
+Try: pip install transformers -U or pip install -e '.[dev]' if you're working with git main
+== env
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 111, in require_version
+    _compare_versions(op, got_ver, want_ver, requirement, pkg, hint)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 44, in _compare_versions
+    raise ImportError(
+ImportError: accelerate>=0.20.3 is required for a normal functioning of this module, but found accelerate==0.17.0.
+Try: pip install transformers -U or pip install -e '.[dev]' if you're working with git main
+== draft
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+Traceback (most recent call last):
+  File "/home/huisun/ddpo/probe_draft.py", line 3, in <module>
+    import tpu; from accelerate import Accelerator
+    ^^^^^^^^^^
+  File "/home/huisun/ddpo/draft/tpu.py", line 6, in <module>
+    from accelerate.utils import convert_outputs_to_fp32
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/__init__.py", line 3, in <module>
+    from .accelerator import Accelerator
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/accelerator.py", line 30, in <module>
+    from .checkpointing import load_accelerator_state, load_custom_state, save_accelerator_state, save_custom_state
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/checkpointing.py", line 24, in <module>
+    from .utils import (
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/__init__.py", line 115, in <module>
+    from .megatron_lm import (
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/megatron_lm.py", line 32, in <module>
+    from transformers.modeling_outputs import (
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/__init__.py", line 26, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 57, in <module>
+    require_version_core(deps[pkg])
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 117, in require_version_core
+    return require_version(requirement, hint)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 111, in require_version
+    _compare_versions(op, got_ver, want_ver, requirement, pkg, hint)
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/versions.py", line 44, in _compare_versions
+    raise ImportError(
+ImportError: accelerate>=0.20.3 is required for a normal functioning of this module, but found accelerate==0.17.0.
+Try: pip install transformers -U or pip install -e '.[dev]' if you're working with git main
+
+===== 2026-12-29T043937Z | tpu VM | setup_transformers2 | exit=0
+$ cd ~/ddpo;F='^I0000|libtpu|^num_|^peak|pkg_resources|pytree|^WARNING: All log|^Successfully|^Registered|^Device type|^Initializing';venv/bin/uv pip install -q --python venv/bin/python transformers==4.34.1 accelerate==0.20.3; echo "install exit $?";venv/bin/python -m pip check; venv/bin/python -m pip list 2>/dev/null | grep -iE "^(transformers|tokenizers|accelerate|huggingface)";HF_HOME=~/ddpo/hf JAX_PLATFORMS=cpu venv/bin/python -c ";from diffusers import StableDiffusionPipeline;p=StableDiffusionPipeline.from_pretrained('runwayml/stable-diffusion-v1-5',revision='main'); print('loaded', type(p.text_encoder).__name__, sum(q.numel() for q in p.unet.parameters()))" 2>&1 | grep -vE "$F" | tail -8;for m in none env; do echo "== accelerate, $m"; venv/bin/python probe_accel.py $m 2>&1 | grep -vE "$F" | tail -5; done;echo "== draft"; venv/bin/python probe_draft.py 2>&1 | grep -vE "$F" | tail -40;A=venv/lib/python3.12/site-packages/accelerate; grep -n "requires a GPU\|requirement=\"a GPU\|GradScaler\|is_npu\|autocast(" $A/accelerator.py
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+install exit 0
+ddpo-pytorch 0.0.1 has requirement accelerate==0.17, but you have accelerate 0.20.3.
+ddpo-pytorch 0.0.1 has requirement pydantic==1.10.9, but you have pydantic 1.10.27.
+ddpo-pytorch 0.0.1 has requirement transformers==4.30.2, but you have transformers 4.34.1.
+accelerate              0.20.3
+huggingface-hub         0.17.3
+tokenizers              0.14.1
+transformers            4.34.1
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["id2label"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["bos_token_id"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["eos_token_id"]` will be overriden.
+loaded CLIPTextModel 859520964
+== accelerate, none
+precision at start medium
+after allow_tf32=True medium
+device cpu scaler None native_amp False
+== accelerate, env
+    a=Accelerator(mixed_precision='fp16'); print('device', a.device, 'scaler', a.scaler, 'native_amp', a.native_amp)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/accelerator.py", line 409, in __init__
+    raise ValueError(err.format(mode="fp16", requirement="a GPU"))
+ValueError: fp16 mixed precision requires a GPU
+== draft
+cpu ref   [(7.4833, 65536.0, [0.899, 1.898, 2.897]), (inf, 32768.0, [0.899, 1.898, 2.897]), (14.3126, 32768.0, [0.79831, 1.79612, 2.79408])]
+tpu       [(7.4833, 65536.0, [0.899, 1.898, 2.897]), (inf, 32768.0, [0.899, 1.898, 2.897]), (14.3126, 32768.0, [0.79831, 1.79612, 2.79408])]
+device tpu fp16
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+0 torch.float32 1.4833362102508545 65536.0
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+  grad norm 0.9802493453025818
+1 torch.float32 0.6818528175354004 65536.0
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+2 torch.float32 0.6818528175354004 65536.0
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+  grad norm 0.4675391912460327
+3 torch.float32 -0.36297720670700073 65536.0
+['optimizer.bin', 'pytorch_model.bin', 'random_states_0.pkl', 'scaler.pt']
+
+50:    GradScalerKwargs,
+328:                elif isinstance(handler, GradScalerKwargs):
+330:                        raise ValueError("You can only pass one `GradScalerKwargs` in `kwargs_handler`.")
+409:                raise ValueError(err.format(mode="fp16", requirement="a GPU"))
+412:                from torch.distributed.fsdp.sharded_grad_scaler import ShardedGradScaler
+414:                self.scaler = ShardedGradScaler(**kwargs)
+416:                self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+1308:                model.forward = MethodType(torch.cuda.amp.autocast(dtype=torch.float16)(model.forward.__func__), model)
+1311:                    torch.autocast(device_type=self.device.type, dtype=torch.bfloat16)(model.forward.__func__), model
+1314:                model.forward = MethodType(torch.cuda.amp.autocast()(model.forward.__func__), model)
+1334:                    "insufficient for FP8 mixed precision training (requires a GPU Hopper/Ada Lovelace "
+1337:            model.forward = fp8_autocast(enabled=fp8_enabled, fp8_recipe=fp8_recipe)(model.forward)
+2723:    def autocast(self, cache_enabled: bool = False):
+2734:        >>> with accelerator.autocast():
+
+===== 2026-12-29T093416Z | tpu VM | probe_ckpts | exit=0
+$ ls -d ~/ddpo/runs/attempt-2/logs/*/checkpoints/*; ls -la ~/ddpo/runs/attempt-2/logs/*/checkpoints/checkpoint_3
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+/home/huisun/ddpo/runs/attempt-2/logs/2026.12.29_05.44.58/checkpoints/checkpoint_0
+/home/huisun/ddpo/runs/attempt-2/logs/2026.12.29_05.44.58/checkpoints/checkpoint_1
+/home/huisun/ddpo/runs/attempt-2/logs/2026.12.29_05.44.58/checkpoints/checkpoint_2
+/home/huisun/ddpo/runs/attempt-2/logs/2026.12.29_05.44.58/checkpoints/checkpoint_3
+total 9680
+drwxrwxr-x 2 huisun huisun    4096 Dec 29 08:44 .
+drwxrwxr-x 6 huisun huisun    4096 Dec 29 08:44 ..
+-rw-rw-r-- 1 huisun huisun 6592011 Dec 29 08:44 optimizer.bin
+-rw-rw-r-- 1 huisun huisun 3288397 Dec 29 08:44 pytorch_lora_weights.bin
+-rw-rw-r-- 1 huisun huisun   14497 Dec 29 08:44 random_states_0.pkl
+-rw-rw-r-- 1 huisun huisun    1383 Dec 29 08:44 scaler.pt
+
+===== 2026-12-29T093418Z | tpu VM | probe_bias1 | exit=0
+$ cd ~/ddpo; export HF_HOME=~/ddpo/hf HF_HUB_OFFLINE=1; C=$(ls -d ~/ddpo/runs/attempt-2/logs/*/checkpoints/checkpoint_3); venv/bin/python probe_bias.py bias_tpu1.json 24 base tpu80=$C native 2>&1 | grep -v "^I0000"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+{'device': 'tpu', 'torch': '2.15.0+cpu', 'reward': {}, 'cpu_noise_sha': '460bd66366ebc334', 'device_noise': {'mean': -0.0017423589720237942, 'std': 1.0000768700548677, 'kurtosis': 2.987054402386291, 'max': 3.486328125, 'corr_successive': -0.00021699129045312432, 'lag1': -0.0008861704433723892}}
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["id2label"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["bos_token_id"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["eos_token_id"]` will be overriden.
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134: UserWarning: //TorchTpu/Performance// TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return F.linear(input, self.weight, self.bias)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py:1126: UserWarning: //TorchTpu/Performance// TorchTPU only supports FLASH_ATTENTION SDPBackend for scaled_dot_product_attention when these conditions are met:
+- inputs have static shapes
+- dropout_p is in [0.0, 1.0) (current: 0)
+- inputs are float32 or bfloat16 (current: Half)
+- inputs have the same rank (query: 4, key: 4, value: 4)
+- query rank is at least 4 (current: 4)
+- batch size is at least 1
+- Head dimension (dim - 1) is less than 128 or divisible by 128
+(query shape: [4, 1, 4096, 512])
+- attn_mask does not require gradient (current: 0) (Triggered internally at csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_aten_kernels.cc:264.)
+  hidden_states = F.scaled_dot_product_attention(
+base mean -99.71 315s [-65.9, -104.1, -74.6, -76.8, -76.9, -99.1, -128.1, -168.2, -90.3, -78.8, -133.8, -101.3, -115.1, -45.5, -103.0, -65.0, -54.7, -111.5, -116.6, -141.8, -146.2, -102.5, -73.1, -120.1]
+tpu80 mean -86.74 260s [-60.0, -75.5, -68.7, -71.4, -66.8, -76.6, -112.3, -142.8, -88.6, -60.3, -105.8, -96.9, -100.1, -35.4, -97.8, -62.6, -50.1, -86.9, -104.0, -106.5, -138.4, -95.0, -65.9, -113.6]
+native mean -117.94 260s [-95.5, -81.5, -100.7, -126.8, -141.7, -114.9, -132.0, -129.7, -116.2, -103.1, -104.3, -106.1, -192.5, -67.5, -138.1, -81.4, -95.6, -100.7, -163.8, -122.0, -153.0, -117.4, -134.8, -111.0]
+num_cache_hits=1773199 {99.9%}
+num_compilations=655
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+
+===== 2026-12-29T093906Z | gpu VM | probe_bias | exit=255
+$ cd ~/ddpo; export HF_HOME=~/ddpo/hf HF_HUB_OFFLINE=1; ls; venv/bin/python probe_bias.py bias_gpu.json 24 base tpu80=ck/tpu80 gpu80=ck/gpu80 native
+--- output
+ssh: connect to host 35.245.80.64 port 22: Connection refused
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].
+
+===== 2026-12-29T093929Z | gpu VM | probe_bias | exit=0
+$ cd ~/ddpo; export HF_HOME=~/ddpo/hf HF_HUB_OFFLINE=1; ls; venv/bin/python probe_bias.py bias_gpu.json 24 base tpu80=ck/tpu80 gpu80=ck/gpu80 native
+--- output
+ck
+dlvenv
+gpu_full.out
+gpu_full.tgz
+gpu_smoke.out
+gpu_smoke.tgz
+hf
+parse.py
+probe_bias.py
+repo
+run_exp.sh
+runs
+venv
+{'device': 'cuda', 'torch': '2.1.1+cu121', 'reward': {}, 'cpu_noise_sha': '16ecec8e3d145275', 'device_noise': {'mean': -0.00037633152705041084, 'std': 0.9991317957930147, 'kurtosis': 2.984854325592319, 'max': 5.32421875, 'corr_successive': 0.0009878461121324233, 'lag1': 1.3352156279100302e-05}}
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["id2label"]` will be overriden.
+base mean -107.13 131s [-60.6, -81.5, -79.0, -87.9, -120.3, -115.5, -113.6, -135.2, -97.0, -106.2, -108.9, -106.4, -164.6, -64.3, -87.3, -99.9, -98.3, -93.7, -131.8, -111.8, -139.7, -111.8, -104.3, -151.7]
+tpu80 mean -91.12 133s [-54.1, -61.4, -75.7, -61.5, -84.9, -104.1, -107.0, -141.0, -82.3, -72.2, -79.0, -80.6, -126.7, -61.3, -76.3, -96.7, -84.8, -69.1, -117.2, -94.7, -132.4, -101.8, -86.4, -135.7]
+gpu80 mean -91.07 134s [-58.5, -64.9, -67.8, -73.5, -110.6, -88.3, -93.4, -108.9, -88.4, -80.2, -81.5, -92.9, -152.3, -65.5, -78.2, -90.4, -87.2, -71.8, -105.1, -96.9, -113.5, -96.8, -82.7, -136.4]
+native mean -112.27 132s [-74.3, -126.6, -115.1, -65.0, -103.1, -136.4, -122.1, -154.3, -74.3, -112.4, -99.8, -101.7, -160.4, -114.4, -98.9, -97.7, -119.9, -94.5, -157.4, -141.3, -107.6, -81.7, -117.0, -118.3]
+
+===== 2026-12-29T095040Z | tpu VM | probe_noise | exit=killed
+$ cd ~/ddpo; while pgrep -f "python probe_bias.py" >/dev/null; do sleep 3; done; ...; venv/bin/python probe_noise.py tpu_fp16.pt   [wait loop matched its own command line; stopped by hand at 10:00:42Z, test then run directly]
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+Connection to 34.174.225.39 closed by remote host.
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.225.39 port 22: Operation timed out
+ERROR: (gcloud.compute.tpus.tpu-vm.ssh) [/usr/bin/ssh] exited with return code [255].
+
+===== 2026-12-29T100044Z | tpu VM | probe_noise | exit=0
+$ cd ~/ddpo; python3 -c "import json;d=json.load(open(\"bias_tpu1.json\"));print({k:sum(v)/len(v) for k,v in d[\"reward\"].items()})"; venv/bin/python probe_noise.py tpu_fp16.pt 2>&1 | grep -v ^I0000
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+{'base': -99.70841666666666, 'tpu80': -86.74241666666666, 'native': -117.94079166666667}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+fp16 {
+ "unique": 1024,
+ "mean": -0.0016006700119760354,
+ "std": 0.9992171485203801,
+ "max": 3.181640625,
+ "min": -3.486328125,
+ "kurtosis": 2.975594620908382,
+ "P(|z|>2)": 0.044893951416015626,
+ "P(|z|>3)": 0.0029302978515625,
+ "P(|z|>3.3)": 0.00096466064453125,
+ "P(|z|>3.5)": 0.0,
+ "P(|z|>4)": 0.0,
+ "expected_P": {
+  "2": 0.04550026389635842,
+  "3": 0.002699796063260207,
+  "3.3": 0.000966848284767563,
+  "3.5": 0.0004652581580710802,
+  "4": 6.334248366623996e-05
+ },
+ "block8_var_x64(should be 1)": 0.9995110882328727,
+ "image_mean_var_x4096(should be 1)": 1.0247784108467637,
+ "corr": {
+  "col1": -0.00021088302167049906,
+  "row1": 0.00021257994521259283,
+  "chan1": 2.6344256139570986e-05,
+  "call1": 0.00011850533202994982,
+  "call2": -0.000393090139465649,
+  "noise_level": 0.000390625
+ }
+}
+fp32 {
+ "unique": 4546113,
+ "mean": -8.489674074771911e-05,
+ "std": 1.0003703470138852,
+ "max": 5.2201008796691895,
+ "min": -5.419982433319092,
+ "kurtosis": 3.0025392736881042,
+ "P(|z|>2)": 0.045688934326171875,
+ "P(|z|>3)": 0.002708892822265625,
+ "P(|z|>3.3)": 0.000988311767578125,
+ "P(|z|>3.5)": 0.00048187255859375,
+ "P(|z|>4)": 6.0577392578125e-05,
+ "expected_P": {
+  "2": 0.04550026389635842,
+  "3": 0.002699796063260207,
+  "3.3": 0.000966848284767563,
+  "3.5": 0.0004652581580710802,
+  "4": 6.334248366623996e-05
+ },
+ "block8_var_x64(should be 1)": 1.0075496729143836,
+ "image_mean_var_x4096(should be 1)": 0.9954643397730784,
+ "corr": {
+  "col1": 0.00011837559127059111,
+  "row1": 0.0004101633826637536,
+  "chan1": -0.00015896236538153426,
+  "call1": 0.00019125963227315654,
+  "call2": -0.000483673799168848,
+  "noise_level": 0.000390625
+ }
+}
+first fp16 draw equals the cast fp32 draw: False corr -0.0040507083758711815
+num_cache_hits=1600 {99.7%}
+num_compilations=4
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+
+===== 2026-12-29T100116Z | tpu VM | probe_bias2 | exit=0
+$ cd ~/ddpo; export HF_HOME=~/ddpo/hf HF_HUB_OFFLINE=1; venv/bin/python probe_bias2.py bias2_tpu.json 24 base base_q 2>&1 | grep -v "^I0000"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+{'device': 'tpu', 'torch': '2.15.0+cpu', 'reward': {}, 'cpu_noise_sha': '7f056c72ad38cf51'}
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["id2label"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["bos_token_id"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["eos_token_id"]` will be overriden.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134: UserWarning: //TorchTpu/Performance// TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return F.linear(input, self.weight, self.bias)
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py:1126: UserWarning: //TorchTpu/Performance// TorchTPU only supports FLASH_ATTENTION SDPBackend for scaled_dot_product_attention when these conditions are met:
+- inputs have static shapes
+- dropout_p is in [0.0, 1.0) (current: 0)
+- inputs are float32 or bfloat16 (current: Half)
+- inputs have the same rank (query: 4, key: 4, value: 4)
+- query rank is at least 4 (current: 4)
+- batch size is at least 1
+- Head dimension (dim - 1) is less than 128 or divisible by 128
+(query shape: [4, 1, 4096, 512])
+- attn_mask does not require gradient (current: 0) (Triggered internally at csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_aten_kernels.cc:264.)
+  hidden_states = F.scaled_dot_product_attention(
+base mean -99.71 312s [-65.9, -104.1, -74.6, -76.8, -76.9, -99.1, -128.1, -168.2, -90.3, -78.8, -133.8, -101.3, -115.1, -45.5, -103.0, -65.0, -54.7, -111.5, -116.6, -141.8, -146.2, -102.5, -73.1, -120.1]
+base_q mean -103.22 260s [-67.5, -105.1, -77.2, -79.6, -79.8, -101.8, -124.6, -170.5, -94.3, -82.6, -139.9, -109.5, -107.2, -46.2, -108.6, -67.7, -55.3, -114.3, -127.3, -141.4, -149.7, -110.9, -93.1, -123.3]
+num_cache_hits=1182492 {99.9%}
+num_compilations=650
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+
+===== 2026-12-29T100607Z | gpu VM | probe_bias2 | exit=0
+$ cd ~/ddpo; export HF_HOME=~/ddpo/hf HF_HUB_OFFLINE=1; venv/bin/python probe_noise.py /tmp/x.pt; venv/bin/python probe_bias2.py bias2_gpu.json 24 base base_q tpu80=ck/tpu80 gpu80=ck/gpu80
+--- output
+fp16 {
+ "unique": 28180,
+ "mean": 0.0003961613073806802,
+ "std": 1.000173467459307,
+ "max": 5.34765625,
+ "min": -5.32421875,
+ "kurtosis": 3.002938401986748,
+ "P(|z|>2)": 0.0455743408203125,
+ "P(|z|>3)": 0.002681427001953125,
+ "P(|z|>3.3)": 0.000970916748046875,
+ "P(|z|>3.5)": 0.000466766357421875,
+ "P(|z|>4)": 6.317138671875e-05,
+ "expected_P": {
+  "2": 0.04550026389635842,
+  "3": 0.002699796063260207,
+  "3.3": 0.000966848284767563,
+  "3.5": 0.0004652581580710802,
+  "4": 6.334248366623996e-05
+ },
+ "block8_var_x64(should be 1)": 1.0020839280577116,
+ "image_mean_var_x4096(should be 1)": 0.9936376092728628,
+ "corr": {
+  "col1": -4.7235517824919436e-05,
+  "row1": 0.0004442460701070053,
+  "chan1": -0.00010689637023767585,
+  "call1": 0.00010934493450020064,
+  "call2": -0.00012973202296417234,
+  "noise_level": 0.000390625
+ }
+}
+fp32 {
+ "unique": 6270937,
+ "mean": 0.0003961396549968492,
+ "std": 1.0001736744968808,
+ "max": 5.348939418792725,
+ "min": -5.3245391845703125,
+ "kurtosis": 3.002944366697177,
+ "P(|z|>2)": 0.045679779052734376,
+ "P(|z|>3)": 0.00269073486328125,
+ "P(|z|>3.3)": 0.000970916748046875,
+ "P(|z|>3.5)": 0.00046844482421875,
+ "P(|z|>4)": 6.317138671875e-05,
+ "expected_P": {
+  "2": 0.04550026389635842,
+  "3": 0.002699796063260207,
+  "3.3": 0.000966848284767563,
+  "3.5": 0.0004652581580710802,
+  "4": 6.334248366623996e-05
+ },
+ "block8_var_x64(should be 1)": 1.0020851531532966,
+ "image_mean_var_x4096(should be 1)": 0.993635778505266,
+ "corr": {
+  "col1": -4.7183573576453686e-05,
+  "row1": 0.0004444376024170266,
+  "chan1": -0.00010677943967561718,
+  "call1": 0.00010941122162201744,
+  "call2": -0.0001298159809404548,
+  "noise_level": 0.000390625
+ }
+}
+first fp16 draw equals the cast fp32 draw: True corr 0.9938139915466309
+{'device': 'cuda', 'torch': '2.1.1+cu121', 'reward': {}, 'cpu_noise_sha': '7f056c72ad38cf51'}
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["id2label"]` will be overriden.
+base mean -99.82 132s [-66.0, -104.1, -74.6, -76.7, -76.5, -99.3, -127.3, -166.3, -90.2, -78.7, -132.5, -101.1, -114.8, -45.5, -104.1, -64.9, -54.6, -111.5, -117.1, -140.7, -152.4, -102.5, -74.2, -120.0]
+base_q mean -103.20 133s [-67.4, -105.4, -77.2, -79.5, -80.0, -101.8, -124.8, -170.6, -94.5, -82.5, -139.9, -108.9, -107.0, -46.3, -108.7, -67.6, -55.2, -114.4, -127.5, -141.1, -149.8, -110.9, -93.0, -123.2]
+tpu80 mean -86.78 135s [-60.0, -75.5, -68.7, -71.3, -66.7, -76.5, -112.4, -143.1, -89.1, -60.0, -106.1, -96.9, -100.1, -35.4, -97.7, -62.7, -50.0, -86.8, -103.8, -106.9, -138.5, -95.3, -65.9, -113.3]
+gpu80 mean -87.35 135s [-59.3, -83.5, -77.1, -72.2, -66.0, -85.2, -99.0, -114.9, -87.3, -70.0, -101.4, -100.8, -101.5, -40.2, -95.4, -61.0, -56.7, -81.5, -134.4, -110.9, -130.8, -95.9, -57.8, -113.5]
+
+===== 2026-12-29T101220Z | tpu VM | probe_noise_fix | exit=0
+$ cd ~/ddpo; export HF_HOME=~/ddpo/hf; venv/bin/python probe_noise_fix.py 2>&1 | grep -v "^I0000\|libtpu\]"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/utils/torch_xla.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/huisun/ddpo/venv/lib/python3.12/site-packages/transformers/utils/generic.py:311: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  torch.utils._pytree._register_pytree_node(
+before latents torch.float16 tpu:0 unique 1024 min -3.49 max 3.18 mean -0.0017 std 0.9990
+before step torch.float16 tpu:0 unique 1024 min -3.49 max 3.18 mean -0.0004 std 0.9996
+after latents torch.float16 tpu:0 unique 23685 min -4.78 max 4.77 mean -0.0007 std 1.0011
+after step torch.float16 tpu:0 unique 23676 min -5.42 max 4.91 mean -0.0003 std 0.9999
+prepare_latents uses it: True
+randperm valid True mean of position 0: 24.50 (24.5 +- 0.32)
+randperm(2) P(swap) 0.482 (0.5 +- 0.011)
+num_cache_hits=8994 {99.8%}
+num_compilations=10
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
