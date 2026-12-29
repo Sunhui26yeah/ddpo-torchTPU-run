@@ -4,6 +4,7 @@ import importlib.util
 
 import torch
 from accelerate.utils import convert_outputs_to_fp32
+from diffusers.utils import randn_tensor
 
 
 def is_tpu_available():
@@ -65,6 +66,22 @@ def use_fp32_autocast_ops():
     for name in ("softmax.int", "group_norm", "layer_norm"):
         op = getattr(torch.ops.aten, name.split(".")[0])
         _fp32_ops.impl(name, make(op), "AutocastPrivateUse1")
+
+
+def use_fp32_noise():
+    """Draw the sampler's noise in fp32 and cast it to the requested dtype. TorchTPU's fp16 normal generator returns only
+    1,024 distinct values, none beyond 3.5 standard deviations."""
+    from diffusers.pipelines.stable_diffusion import pipeline_stable_diffusion
+    from ddpo_pytorch.diffusers_patch import ddim_with_logprob
+
+    # the initial latents and the noise of each DDIM step
+    for module in (pipeline_stable_diffusion, ddim_with_logprob):
+        module.randn_tensor = _fp32_randn_tensor
+
+
+def _fp32_randn_tensor(shape, generator=None, device=None, dtype=None, layout=None):
+    noise = randn_tensor(shape, generator, device, torch.float32, layout)
+    return noise if dtype is None else noise.to(dtype)
 
 
 def enable_fp16(accelerator):
