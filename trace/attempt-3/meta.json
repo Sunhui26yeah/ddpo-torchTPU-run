@@ -1,0 +1,53 @@
+{
+ "attempt": 3,
+ "type": "smoke",
+ "sha": "f0260aa6778ad617178948414d11c7203147cbba",
+ "branch": "attempt-3",
+ "pr": 35,
+ "start_utc": "2026-12-29T10:15:35Z",
+ "end_utc": "2026-12-29T11:14:13Z",
+ "exit_code": 0,
+ "wall_time_s": 3517.324358864,
+ "consistency": {
+  "S1 mean reward, 52 images (kB)": {
+   "metric": "S1 mean reward, 52 images (kB)",
+   "tpu": -109.9402,
+   "gpu": -99.3835,
+   "difference": 10.5567,
+   "threshold": 40,
+   "pass": true
+  },
+  "S2 mean clipfrac": {
+   "metric": "S2 mean clipfrac",
+   "tpu": 0.0181,
+   "gpu": 0.015,
+   "difference": 0.0031,
+   "threshold": 0.15,
+   "pass": true
+  },
+  "S3 images, updates, checkpoints, all values finite": {
+   "metric": "S3 images, updates, checkpoints, all values finite",
+   "tpu": [
+    52,
+    52,
+    1,
+    true
+   ],
+   "gpu": [
+    52,
+    52,
+    1,
+    true
+   ],
+   "difference": null,
+   "threshold": "equal",
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": [
+  34
+ ],
+ "opened_issue": null
+}

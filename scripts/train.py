@@ -217,6 +217,7 @@ def main(_):
         # TorchTPU's default, "medium", rounds fp16 and fp32 inputs of matrix products and convolutions to bfloat16.
         # "high" is the precision that allow_tf32 selects on a GPU, and it is exact enough for fp16.
         torch.set_float32_matmul_precision("high" if config.allow_tf32 else "highest")
+        tpu.use_fp32_noise()
 
     # Initialize the optimizer
     if config.train.use_8bit_adam:

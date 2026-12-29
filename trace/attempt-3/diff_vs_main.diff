@@ -1,0 +1,47 @@
+diff --git a/ddpo_pytorch/tpu.py b/ddpo_pytorch/tpu.py
+index 3a612dc..58fb9ee 100644
+--- a/ddpo_pytorch/tpu.py
++++ b/ddpo_pytorch/tpu.py
+@@ -4,6 +4,7 @@ import importlib.util
+ 
+ import torch
+ from accelerate.utils import convert_outputs_to_fp32
++from diffusers.utils import randn_tensor
+ 
+ 
+ def is_tpu_available():
+@@ -67,6 +68,22 @@ def use_fp32_autocast_ops():
+         _fp32_ops.impl(name, make(op), "AutocastPrivateUse1")
+ 
+ 
++def use_fp32_noise():
++    """Draw the sampler's noise in fp32 and cast it to the requested dtype. TorchTPU's fp16 normal generator returns only
++    1,024 distinct values, none beyond 3.5 standard deviations."""
++    from diffusers.pipelines.stable_diffusion import pipeline_stable_diffusion
++    from ddpo_pytorch.diffusers_patch import ddim_with_logprob
++
++    # the initial latents and the noise of each DDIM step
++    for module in (pipeline_stable_diffusion, ddim_with_logprob):
++        module.randn_tensor = _fp32_randn_tensor
++
++
++def _fp32_randn_tensor(shape, generator=None, device=None, dtype=None, layout=None):
++    noise = randn_tensor(shape, generator, device, torch.float32, layout)
++    return noise if dtype is None else noise.to(dtype)
++
++
+ def enable_fp16(accelerator):
+     """Give an accelerator created without mixed precision the fp16 state that accelerate only sets up for CUDA."""
+     accelerator.state._mixed_precision = "fp16"
+diff --git a/scripts/train.py b/scripts/train.py
+index abc9c37..ab4b41c 100644
+--- a/scripts/train.py
++++ b/scripts/train.py
+@@ -217,6 +217,7 @@ def main(_):
+         # TorchTPU's default, "medium", rounds fp16 and fp32 inputs of matrix products and convolutions to bfloat16.
+         # "high" is the precision that allow_tf32 selects on a GPU, and it is exact enough for fp16.
+         torch.set_float32_matmul_precision("high" if config.allow_tf32 else "highest")
++        tpu.use_fp32_noise()
+ 
+     # Initialize the optimizer
+     if config.train.use_8bit_adam:

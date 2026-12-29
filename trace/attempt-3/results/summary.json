@@ -1,0 +1,17 @@
+{
+ "record_truncated": null,
+ "epochs": 26,
+ "images": 52,
+ "updates": 52,
+ "reward_mean": -109.94017307692307,
+ "reward_mean_last50": null,
+ "reward_mean_first50": null,
+ "reward_std_images": 29.387460973845204,
+ "clipfrac_mean": 0.01807692267287236,
+ "clipfrac_first_update": 0,
+ "approx_kl_median": 3.84670739705939e-10,
+ "all_finite": true,
+ "checkpoints": [
+  "logs/2026.12.29_10.15.45/checkpoints/checkpoint_0"
+ ]
+}
