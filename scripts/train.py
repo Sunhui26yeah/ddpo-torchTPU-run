@@ -18,6 +18,7 @@ import ddpo_pytorch.rewards
 from ddpo_pytorch.stat_tracking import PerPromptStatTracker
 from ddpo_pytorch.diffusers_patch.pipeline_with_logprob import pipeline_with_logprob
 from ddpo_pytorch.diffusers_patch.ddim_with_logprob import ddim_step_with_logprob
+from ddpo_pytorch import tpu
 import torch
 import wandb
 from functools import partial
@@ -67,9 +68,16 @@ def main(_):
         total_limit=config.num_checkpoint_limit,
     )
 
+    use_tpu = tpu.is_tpu_available()
+    if use_tpu:
+        # accelerate does not detect TorchTPU and would fall back to the CPU
+        os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
+    # accelerate sets up fp16 for CUDA only; on the TPU it is set up right after this call
+    tpu_fp16 = use_tpu and config.mixed_precision == "fp16"
+
     accelerator = Accelerator(
         log_with="wandb",
-        mixed_precision=config.mixed_precision,
+        mixed_precision="no" if tpu_fp16 else config.mixed_precision,
         project_config=accelerator_config,
         # we always accumulate gradients across timesteps; we want config.train.gradient_accumulation_steps to be the
         # number of *samples* we accumulate across, so we need to multiply by the number of training timesteps to get
@@ -77,6 +85,8 @@ def main(_):
         gradient_accumulation_steps=config.train.gradient_accumulation_steps
         * num_train_timesteps,
     )
+    if tpu_fp16:
+        tpu.enable_fp16(accelerator)
     if accelerator.is_main_process:
         accelerator.init_trackers(
             project_name="ddpo-pytorch",
@@ -203,6 +213,10 @@ def main(_):
     # cf https://pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-devices
     if config.allow_tf32:
         torch.backends.cuda.matmul.allow_tf32 = True
+    if use_tpu:
+        # TorchTPU's default, "medium", rounds fp16 and fp32 inputs of matrix products and convolutions to bfloat16.
+        # "high" is the precision that allow_tf32 selects on a GPU, and it is exact enough for fp16.
+        torch.set_float32_matmul_precision("high" if config.allow_tf32 else "highest")
 
     # Initialize the optimizer
     if config.train.use_8bit_adam:
@@ -256,6 +270,8 @@ def main(_):
 
     # Prepare everything with our `accelerator`.
     unet, optimizer = accelerator.prepare(unet, optimizer)
+    if tpu_fp16:
+        unet = tpu.wrap_fp16_forward(accelerator, unet)
 
     # executor to perform callbacks asynchronously. this is beneficial for the llava callbacks which makes a request to a
     # remote server running llava inference.
