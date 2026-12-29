@@ -1,0 +1,34 @@
+===== occurrence 1 at 2026-12-29T04:12:30Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+manual_seed seeds tpu: True
+randperm tensor([3, 2, 4, 1, 0])
+autocast dtype torch.float16
+linear f32                       -> torch.float16
+conv2d                           -> torch.float16
+matmul f32                       -> torch.float16
+bmm f32                          -> torch.float16
+baddbmm f32                      -> torch.float16
+softmax f16                      -> torch.float16
+group_norm f16                   -> torch.float16
+layer_norm f16                   -> torch.float16
+silu f16                         -> torch.float16
+gelu f16                         -> torch.float16
+add f16+f32                      -> torch.float32
+interp f16                       -> torch.float16
+medium torch.float16 rel err matmul 2.38e-03 conv 2.30e-03
+medium torch.float32 rel err matmul 2.35e-03 conv 2.28e-03
+/home/huisun/ddpo/probe_ops.py:20: UserWarning: //TorchTpu/Performance// TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  print(p,d,'rel err matmul %.2e'%e(A.to('tpu',d)@A.to('tpu',d),cA@cA),'conv %.2e'%e(F.conv2d(X.to('tpu',d),K.to('tpu',d)),F.conv2d(cX,cK)),flush=True)
+high torch.float16 rel err matmul 1.77e-04 conv 1.77e-04
+high torch.float32 rel err matmul 1.27e-05 conv 1.37e-05
+highest torch.float16 rel err matmul 1.77e-04 conv 1.77e-04
+highest torch.float32 rel err matmul 4.96e-08 conv 5.18e-08
+GradScaler (skip on inf)         FAIL RuntimeError: operator 'aten::_amp_foreach_non_finite_check_and_unscale_' is not implemented for TPU. Please file a feature request
+

@@ -1,0 +1,24 @@
+===== occurrence 1 at 2026-12-29T04:05:06Z =====
++ mkdir -p /home/huisun/ddpo
++ cd /home/huisun/ddpo
++ df -h /
++ tail -1
+/dev/root       146G   59G   87G  41% /
++ python3 --version
+Python 3.10.12
++ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+NVIDIA L4, 23034 MiB, 580.196.07
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/ddpo-torchTPU-run repo
++ python3 -m venv venv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/huisun/ddpo/venv/bin/python3
+

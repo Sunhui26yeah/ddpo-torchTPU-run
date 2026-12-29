@@ -1,0 +1,24 @@
+===== occurrence 1 at 2026-12-29T04:05:06Z =====
++ mkdir -p /home/huisun/ddpo/hf
++ python3 -m venv /home/huisun/ddpo/dlvenv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/huisun/ddpo/dlvenv/bin/python3
+
++ date -u
+Tue Dec 29 04:05:08 UTC 2026
++ HF_HOME=/home/huisun/ddpo/hf
++ HF_HUB_DISABLE_PROGRESS_BARS=1
++ /home/huisun/ddpo/dlvenv/bin/python -c '
+from huggingface_hub import snapshot_download
+print(snapshot_download('\''runwayml/stable-diffusion-v1-5'\'', allow_patterns=['\''*.json'\'','\''*/*.json'\'','\''tokenizer/*'\'','\''*/model.safetensors'\'','\''*/diffusion_pytorch_model.safetensors'\''], max_workers=8))'
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+ModuleNotFoundError: No module named 'huggingface_hub'

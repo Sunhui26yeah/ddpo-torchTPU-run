@@ -1,0 +1,25 @@
+===== occurrence 1 at 2026-12-29T04:17:30Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+0 sample 38.79s train 32.12s torch.float16 torch.float16 -0.001968750264495611 0.020181527361273766 240.9932098388672 8.45 GiB peak
+1 sample 0.26s train 0.42s torch.float16 torch.float16 -0.001942816423252225 0.02018583193421364 476.42462158203125 8.49 GiB peak
+2 sample 0.25s train 0.42s torch.float16 torch.float16 -0.0017076670192182064 0.020191477611660957 706.861572265625 8.52 GiB peak
+3 sample 0.25s train 0.41s torch.float16 torch.float16 -0.0014343911316245794 0.020198754966259003 932.3416137695312 8.52 GiB peak
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+scaler cpu ref -> ([(7.4833149909973145, 65536.0, [0.8990000486373901, 1.8980000019073486, 2.8970000743865967]), (inf, 32768.0, [0.8990000486373901, 1.8980000019073486, 2.8970000743865967]), (14.312631607055664, 32768.0, [0.7983096241950989, 1.7961227893829346, 2.794078826904297])], {'scale': 32768.0, 'growth_factor': 2.0, 'backoff_factor': 0.5, 'growth_interval': 2000, '_growth_tracker': 1})
+scaler tpu FAIL RuntimeError operator 'aten::_amp_update_scale_' is not implemented for TPU. Please file a feature request
+register -> ok
+gn -> torch.float32
+sm -> torch.float32
+ln -> torch.float32
+gn backward -> torch.float16
+no autocast -> (torch.float16, torch.float16)
+tpu rng state -> torch.Size([16])
+cuda rng state all -> []
+gather -> tensor(3.)
+

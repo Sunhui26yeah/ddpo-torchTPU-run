@@ -1,0 +1,56 @@
+===== occurrence 1 at 2026-12-29T04:39:58Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+install exit 0
+ddpo-pytorch 0.0.1 has requirement accelerate==0.17, but you have accelerate 0.20.3.
+ddpo-pytorch 0.0.1 has requirement pydantic==1.10.9, but you have pydantic 1.10.27.
+ddpo-pytorch 0.0.1 has requirement transformers==4.30.2, but you have transformers 4.34.1.
+accelerate              0.20.3
+huggingface-hub         0.17.3
+tokenizers              0.14.1
+transformers            4.34.1
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["id2label"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["bos_token_id"]` will be overriden.
+`text_config_dict` is provided which will be used to initialize `CLIPTextConfig`. The value `text_config["eos_token_id"]` will be overriden.
+loaded CLIPTextModel 859520964
+== accelerate, none
+precision at start medium
+after allow_tf32=True medium
+device cpu scaler None native_amp False
+== accelerate, env
+    a=Accelerator(mixed_precision='fp16'); print('device', a.device, 'scaler', a.scaler, 'native_amp', a.native_amp)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/ddpo/venv/lib/python3.12/site-packages/accelerate/accelerator.py", line 409, in __init__
+    raise ValueError(err.format(mode="fp16", requirement="a GPU"))
+ValueError: fp16 mixed precision requires a GPU
+== draft
+cpu ref   [(7.4833, 65536.0, [0.899, 1.898, 2.897]), (inf, 32768.0, [0.899, 1.898, 2.897]), (14.3126, 32768.0, [0.79831, 1.79612, 2.79408])]
+tpu       [(7.4833, 65536.0, [0.899, 1.898, 2.897]), (inf, 32768.0, [0.899, 1.898, 2.897]), (14.3126, 32768.0, [0.79831, 1.79612, 2.79408])]
+device tpu fp16
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+0 torch.float32 1.4833362102508545 65536.0
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+  grad norm 0.9802493453025818
+1 torch.float32 0.6818528175354004 65536.0
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+2 torch.float32 0.6818528175354004 65536.0
+  linear torch.float16 softmax torch.float32 layer_norm torch.float32
+  grad norm 0.4675391912460327
+3 torch.float32 -0.36297720670700073 65536.0
+['optimizer.bin', 'pytorch_model.bin', 'random_states_0.pkl', 'scaler.pt']
+
+50:    GradScalerKwargs,
+328:                elif isinstance(handler, GradScalerKwargs):
+330:                        raise ValueError("You can only pass one `GradScalerKwargs` in `kwargs_handler`.")
+409:                raise ValueError(err.format(mode="fp16", requirement="a GPU"))
+412:                from torch.distributed.fsdp.sharded_grad_scaler import ShardedGradScaler
+414:                self.scaler = ShardedGradScaler(**kwargs)
+416:                self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+1308:                model.forward = MethodType(torch.cuda.amp.autocast(dtype=torch.float16)(model.forward.__func__), model)
+1311:                    torch.autocast(device_type=self.device.type, dtype=torch.bfloat16)(model.forward.__func__), model
+1314:                model.forward = MethodType(torch.cuda.amp.autocast()(model.forward.__func__), model)
+1334:                    "insufficient for FP8 mixed precision training (requires a GPU Hopper/Ada Lovelace "
+1337:            model.forward = fp8_autocast(enabled=fp8_enabled, fp8_recipe=fp8_recipe)(model.forward)
+2723:    def autocast(self, cache_enabled: bool = False):
+2734:        >>> with accelerator.autocast():
